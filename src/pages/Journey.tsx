@@ -9,11 +9,10 @@ import JourneyWheel from '../components/JourneyWheel'
 
 const divider = <div style={{ height: 1, background: '#EAF1FF' }} />
 
-function TimelineRow({ period, marker, children }: { period: string; marker?: 'current' | 'milestone'; children: React.ReactNode }) {
+function TimelineRow({ period, children }: { period: string; marker?: 'current' | 'milestone'; children: React.ReactNode }) {
   return (
     <div className="timeline-row" data-role-row style={{ padding: '32px 0 32px 0', borderRadius: 16 }}>
       <div style={{ display: 'flex', alignItems: 'center', alignSelf: 'start', gap: 10, fontSize: 14, fontWeight: 600, color: '#001A5C', paddingTop: 4 }}>
-        {marker && <span aria-hidden="true" className={`tl-marker tl-marker-${marker}`} />}
         {period}
       </div>
       <div>{children}</div>

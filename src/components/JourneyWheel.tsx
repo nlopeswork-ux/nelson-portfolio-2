@@ -35,6 +35,8 @@ export default function JourneyWheel({ items }: { items: WheelItem[] }) {
       nodes.forEach((n, i) => {
         const d = Math.abs(i - f)
         n.style.opacity = String(Math.max(0, 1 - d * 0.55))
+        // perspective: the selected role keeps full size, neighbours shrink with distance
+        n.style.setProperty('--s', Math.max(0.5, 1 - d * 0.26).toFixed(3))
         n.classList.toggle('active', d < 0.5)
       })
       const first = list[0].getBoundingClientRect()
