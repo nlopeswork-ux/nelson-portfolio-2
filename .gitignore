@@ -12,3 +12,6 @@ logs/
 .claude-replay.*
 .tmp-*
 
+
+# macOS
+.DS_Store
