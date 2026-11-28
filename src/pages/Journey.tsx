@@ -5,12 +5,13 @@ import Footer from '../components/Footer'
 import ChevronDown from '../components/ChevronDown'
 import ChevronUp from '../components/ChevronUp'
 import { useLanguage } from '../i18n/LanguageContext'
+import JourneyWheel from '../components/JourneyWheel'
 
 const divider = <div style={{ height: 1, background: '#EAF1FF' }} />
 
 function TimelineRow({ period, marker, children }: { period: string; marker?: 'current' | 'milestone'; children: React.ReactNode }) {
   return (
-    <div className="timeline-row" style={{ padding: '32px 0 32px 0', borderRadius: 16 }}>
+    <div className="timeline-row" data-role-row style={{ padding: '32px 0 32px 0', borderRadius: 16 }}>
       <div style={{ display: 'flex', alignItems: 'center', alignSelf: 'start', gap: 10, fontSize: 14, fontWeight: 600, color: '#001A5C', paddingTop: 4 }}>
         {marker && <span aria-hidden="true" className={`tl-marker tl-marker-${marker}`} />}
         {period}
@@ -107,8 +108,10 @@ export default function Journey() {
         </div>
       </div>
 
+      <JourneyWheel items={t.roles.map(r => ({ period: r.period, company: r.company }))} />
+
       {/* TIMELINE */}
-      <div style={{ position: 'relative', padding: '40px 32px 140px', maxWidth: 1200, margin: '0 auto' }}>
+      <div className="journey-timeline" style={{ position: 'relative', padding: '40px 32px 140px', maxWidth: 1200, margin: '0 auto' }}>
         <div style={{ display: 'flex', flexDirection: 'column' }}>
 
           {/* KPMG */}

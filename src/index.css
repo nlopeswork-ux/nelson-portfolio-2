@@ -1757,3 +1757,23 @@ html { scrollbar-gutter: stable; }
 .work-grid .case-card > div:last-child { flex: 1; display: flex; flex-direction: column; }
 .work-grid .case-card > div:last-child > div:last-child { margin-top: auto; padding-top: 12px; }
 
+/* ── Journey time wheel: a light-blue half circle on the left edge that turns with the scroll ── */
+.jw { display: none; }
+@media (min-width: 1100px) {
+  .jw { --jw-r: min(340px, 42vh); --jw-step: 30deg; display: block; position: fixed; left: 0; top: 50%; width: var(--jw-r); height: calc(var(--jw-r) * 2); margin-top: calc(var(--jw-r) * -1); z-index: 5; overflow: hidden; pointer-events: none; opacity: 0; transform: translateX(-16px); transition: opacity 400ms var(--ease-out), transform 400ms var(--ease-out); }
+  .jw.shown { opacity: 1; transform: none; }
+  .jw-disc { position: absolute; left: calc(var(--jw-r) * -1); top: 0; width: calc(var(--jw-r) * 2); height: 100%; border-radius: 50%; background: #E4ECFF; }
+  /* one hairline ring that the role dots sit on */
+  .jw-ticks { position: absolute; inset: 16px; border-radius: 50%; border: 1px solid rgba(0, 47, 167, 0.18); }
+  .jw-item { position: absolute; left: 0; top: 50%; width: 0; height: 0; transform: rotate(calc((var(--i) - var(--f, 0)) * var(--jw-step))); will-change: transform, opacity; }
+  .jw-dot { position: absolute; left: calc(var(--jw-r) - 16px); top: 0; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%; background: #FFFFFF; border: 2px solid var(--color-index); transition: transform 240ms var(--ease-out), background-color 240ms var(--ease-out), border-color 240ms var(--ease-out); }
+  .jw-item.active .jw-dot { transform: scale(1.5); background: #002FA7; border-color: #002FA7; }
+  /* the label rides the wheel but is turned back so the text always reads horizontally */
+  .jw-label { position: absolute; left: calc(var(--jw-r) * 0.3); top: 0; display: flex; flex-direction: column; gap: 2px; white-space: nowrap; transform-origin: 0 50%; translate: 0 -50%; rotate: calc((var(--i) - var(--f, 0)) * var(--jw-step) * -1); }
+  .jw-period { font-size: 13px; font-weight: 600; line-height: 1.2; color: var(--color-index); font-variant-numeric: tabular-nums; }
+  .jw-company { font-family: var(--font-display); font-size: 18px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.15; color: var(--ink-headline); transition: color 240ms var(--ease-out); }
+  .jw-item.active .jw-company { color: #12141F; }
+  /* make room: the timeline column steps right of the wheel */
+  .journey-timeline { margin-left: calc(min(340px, 42vh) + 24px) !important; margin-right: 32px !important; max-width: 1000px !important; }
+}
+@media (prefers-reduced-motion: reduce) { .jw { transition: opacity 200ms ease; transform: none; } .jw-dot, .jw-company { transition: none; } }
