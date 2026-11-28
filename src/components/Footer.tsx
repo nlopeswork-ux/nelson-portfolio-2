@@ -5,7 +5,7 @@ import AnimatedLogo from './AnimatedLogo'
 
 const copy = {
   en: { copyright: '© 2026 Nelson Lopes. Designed with care, and a little mischief.', backToTop: 'Back to top' },
-  pt: { copyright: '© 2026 Nelson Lopes. Feito com cuidado, e um pouco de brincadeira.', backToTop: 'Voltar ao topo' },
+  pt: { copyright: '© 2026 Nelson Lopes. Feito com cuidado e uma pitada de malandrice.', backToTop: 'Voltar ao topo' },
 }
 
 export default function Footer() {

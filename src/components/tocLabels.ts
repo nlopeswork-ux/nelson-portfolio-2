@@ -66,10 +66,15 @@ const labels: Record<string, string> = {
   "Por Trás do Processo": "Processo",
 }
 
+// Lookup ignores case and the dash/colon between title and subtitle, so heading copy can change without breaking the map.
+const norm = (t: string) => t.toLowerCase().replace(/\s*[—–:]\s*/g, ' ').replace(/\s+/g, ' ').trim()
+const byNorm: Record<string, string> = Object.fromEntries(Object.entries(labels).map(([k, v]) => [norm(k), v]))
+
 export function tocLabel(text: string): string {
   const full = text.trim()
-  if (labels[full]) return labels[full]
-  const parts = full.split(/\s[—–]\s/)
+  const hit = byNorm[norm(full)]
+  if (hit) return hit
+  const parts = full.split(/\s[—–]\s|:\s/)
   if (parts.length > 1) return /^(phase|fase)\s*\d/i.test(parts[0]) ? parts[1] : parts[0]
   return full
 }

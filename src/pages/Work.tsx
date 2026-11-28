@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import Quote from '../components/Quote'
 import Nav from '../components/Nav'
 import Footer from '../components/Footer'
+import TitleStop from '../components/TitleStop'
 import ChevronRight from '../components/ChevronRight'
 import ChevronLeft from '../components/ChevronLeft'
 import { useLanguage, type Lang } from '../i18n/LanguageContext'
@@ -72,14 +73,14 @@ const earlierWorkText: Record<Lang, Record<string, { title: string; description:
       title: 'EDP Planeta Zero',
       description: 'App e website do programa com gamificação, em que os clientes ganham Zs, sobem de nível e desbloqueiam vantagens, com um simulador de CO₂ e um movimento de comunidade.',
       tag: 'Energia',
-      cta: 'Ver case study',
+      cta: 'Ver caso',
       alt: 'Miniatura do filme de produto EDP Planeta Zero',
     },
     'era-revamp': {
       title: 'ERA Digital Revamp',
       description: 'Um novo website totalmente digital com pesquisa mais inteligente, favoritos com notas e avaliação gratuita de imóveis.',
       tag: 'Imobiliário',
-      cta: 'Ver case study',
+      cta: 'Ver caso',
       alt: 'Miniatura do filme de produto ERA Digital Revamp',
     },
   },
@@ -199,7 +200,7 @@ function WorkFilterTabs({
 
 const pageCopy = {
   en: {
-    title: 'Case studies from the decision layer.',
+    title: 'Case studies from the decision layer',
     subtitle: 'Selected engagements where the interface was only as good as the decisions built underneath it.',
     readFull: 'Read the full case study',
     moreInProgress: 'More case studies in progress',
@@ -211,13 +212,13 @@ const pageCopy = {
     methodCardSummary: 'A Claude Code plugin with two paths, Quick and Complete, used on the IntelliForge case and built on the Internal Design System.',
     methodTag: 'Plugin, in development',
     earlierWorkTitle: 'Earlier work: UX/UI and product film',
-    earlierWorkText: 'Digital experiences I designed end to end, presented through product films. I designed the UX/UI, screens and graphics, and wrote the storyboard and script with a copywriter — the animation was handled by a motion designer.',
+    earlierWorkText: 'Digital experiences I designed end to end, presented through product films. I designed the UX/UI, screens and graphics, and wrote the storyboard and script with a copywriter. The animation was handled by a motion designer.',
   },
   pt: {
-    title: 'Case studies da camada de decisão.',
-    subtitle: 'Colaborações selecionadas onde a interface só foi tão boa quanto as decisões construídas por trás dela.',
-    readFull: 'Ver a case study completa',
-    moreInProgress: 'Mais case studies em curso',
+    title: 'Casos da camada de decisão',
+    subtitle: 'Projetos em que a interface só valia o que valiam as decisões por baixo dela.',
+    readFull: 'Ver o caso completo',
+    moreInProgress: 'Mais casos em curso',
     filterLabel: 'Filtrar por categoria',
     scrollLeft: 'Deslocar categorias para a esquerda',
     scrollRight: 'Deslocar categorias para a direita',
@@ -226,7 +227,7 @@ const pageCopy = {
     methodCardSummary: 'Um plugin do Claude Code com dois percursos, Rápido e Completo, usado no caso IntelliForge e assente no Design System Interno.',
     methodTag: 'Plugin, em desenvolvimento',
     earlierWorkTitle: 'Trabalho anterior: UX/UI e filme de produto',
-    earlierWorkText: 'Experiências digitais que desenhei de ponta a ponta, apresentadas em filmes de produto. Desenhei o UX/UI, os ecrãs e os gráficos, e escrevi o storyboard e o guião com um copywriter — a animação ficou a cargo de um motion designer.',
+    earlierWorkText: 'Experiências digitais que desenhei de ponta a ponta, apresentadas em filmes de produto. Desenhei o UX/UI, os ecrãs e os gráficos, e escrevi o storyboard e o guião com um copywriter. A animação ficou a cargo de um motion designer.',
   },
 }
 
@@ -251,7 +252,7 @@ export default function Work() {
       {/* HEADER */}
       <div style={{ position: 'relative', padding: 'clamp(172px,15vw,188px) 20px 20px', maxWidth: 1200, margin: '0 auto' }}>
         <h1 style={{ fontSize: 'clamp(30px,4vw,46px)', fontWeight: 800, letterSpacing: '-0.02em', color: 'var(--ink-headline)', margin: '0 0 16px', maxWidth: 700 }}>
-          <span aria-hidden="true" className="title-dot" />{p.title}
+          {p.title}<TitleStop />
         </h1>
         <p style={{ fontSize: 17, lineHeight: 1.6, color: '#5A5F73', maxWidth: 600, margin: 0 }}>
           {p.subtitle}
@@ -314,12 +315,6 @@ export default function Work() {
 
       {/* METHOD AND TOOLING */}
       <div style={{ position: 'relative', padding: 'clamp(40px,5vw,64px) 0 clamp(120px,11.3vw,144px)' }}>
-        <div aria-hidden="true" style={{ position: 'absolute', inset: 0, overflow: 'hidden', pointerEvents: 'none', WebkitMaskImage: 'linear-gradient(180deg, transparent 0%, #000 30%, #000 70%, transparent 100%)', maskImage: 'linear-gradient(180deg, transparent 0%, #000 30%, #000 70%, transparent 100%)' }}>
-          <div style={{ position: 'absolute', top: '8%', left: '-6%', width: '340px', height: '340px', borderRadius: '50%', background: 'rgba(183,204,255,0.38)', filter: 'blur(70px)' }} />
-          <div style={{ position: 'absolute', top: '38%', left: '38%', width: '300px', height: '300px', borderRadius: '50%', background: 'rgba(210,224,255,0.45)', filter: 'blur(80px)' }} />
-          <div style={{ position: 'absolute', top: '4%', right: '6%', width: '240px', height: '240px', borderRadius: '50%', background: 'rgba(183,204,255,0.28)', filter: 'blur(70px)' }} />
-          <div style={{ position: 'absolute', bottom: '6%', right: '-4%', width: '300px', height: '300px', borderRadius: '50%', background: 'rgba(255,111,0,0.09)', filter: 'blur(80px)' }} />
-        </div>
         <div style={{ position: 'relative', padding: '0 32px', maxWidth: 1200, margin: '0 auto' }}>
         <h2 style={{ fontSize: 'clamp(18px,2.2vw,22px)', fontWeight: 800, letterSpacing: '-0.02em', color: 'var(--ink-headline)', margin: '0 0 24px' }}>{p.methodTitle}</h2>
         <Link to="/work/agentic-ux-flow" className="case-card interactive-card" style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 24, textDecoration: 'none', borderRadius: 20, overflow: 'hidden', background: '#FFFFFF', border: '1px solid rgba(20,30,60,0.08)', boxShadow: '0 12px 32px rgba(120,150,255,0.08)', padding: 12 }}>

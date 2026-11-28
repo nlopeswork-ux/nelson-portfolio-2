@@ -6,6 +6,7 @@ import ChevronDown from '../components/ChevronDown'
 import ChevronUp from '../components/ChevronUp'
 import { useLanguage } from '../i18n/LanguageContext'
 import JourneyWheel from '../components/JourneyWheel'
+import TitleStop from '../components/TitleStop'
 
 const divider = <div style={{ height: 1, background: '#EAF1FF' }} />
 
@@ -66,13 +67,13 @@ const copy = {
       { period: '2015 — 2016', title: 'Creative Designer', company: 'Biocol Labs', body: 'Onde tudo começou: comunicação digital, packaging e estratégia criativa digital, e ainda a loja online de uma gama de produtos farmacêuticos sem receita médica.' },
     ],
     kpmgEngagements: [
-      { client: 'Empresa global de energia', industry: 'Serviços Financeiros', period: '2026–Presente', scope: 'IntelliForge SR2R — sistema de fecho financeiro orientado por ontologia, 200 concessionários', link: { to: '/work/intelliforge', label: 'Ver case study' } },
-      { client: 'Autoridade de zona económica governamental', industry: 'Setor Público', period: '2025–2026', scope: 'OneRAK Portal Revamp — 3 portais unificados, 18/18 serviços em produção', link: { to: '/work/onerak', label: 'Ver case study' } },
+      { client: 'Empresa global de energia', industry: 'Serviços Financeiros', period: '2026–Presente', scope: 'IntelliForge SR2R — sistema de fecho financeiro orientado por ontologia, 200 concessionários', link: { to: '/work/intelliforge', label: 'Ver caso' } },
+      { client: 'Autoridade de zona económica governamental', industry: 'Setor Público', period: '2025–2026', scope: 'OneRAK Portal Revamp — 3 portais unificados, 18/18 serviços em produção', link: { to: '/work/onerak', label: 'Ver caso' } },
       { client: 'Entidade das Nações Unidas', industry: 'Organização internacional', period: '2025', scope: 'Staff Directory — plataforma de gestão de pessoas' },
       { client: 'Entidade das Nações Unidas', industry: 'Organização internacional', period: '2025', scope: 'Internal Operations Tools — dashboards de incidentes, mapeamento e gestão de incidentes' },
       { client: 'Banco de retalho', industry: 'Serviços Financeiros', period: '2024–2025', scope: 'Backoffice — mais de 1.350 ecrãs, 14 áreas funcionais' },
       { client: 'Banco de retalho — mobile', industry: 'Serviços Financeiros', period: '2024–2025', scope: 'Redesign da App de Banca Móvel — mais de 1.590 ecrãs, 12 funcionalidades principais' },
-      { client: 'Fundo nacional de trabalho', industry: 'Setor Público', period: '2023–presente', scope: 'Plataforma Nacional de Força de Trabalho — ecossistema digital de financiamento de ponta a ponta', link: { to: '/work/tamkeen', label: 'Ver case study' } },
+      { client: 'Fundo nacional de trabalho', industry: 'Setor Público', period: '2023–presente', scope: 'Plataforma Nacional de Força de Trabalho — ecossistema digital de financiamento de ponta a ponta', link: { to: '/work/tamkeen', label: 'Ver caso' } },
     ],
     deloitteEngagements: [
       { client: 'Companhia aérea de referência', industry: 'Aviação', period: '2022–2023', scope: 'Redesign da experiência digital do passageiro' },
@@ -82,8 +83,8 @@ const copy = {
       { client: 'Operador de energia', industry: 'Energia', period: '2019', scope: 'Espaço de trabalho digital interno' },
       { client: 'Grupo segurador', industry: 'Seguros', period: '2018–2019', scope: 'Design de produto digital para plataforma de mediadores' },
       { client: 'Marca automóvel', industry: 'Automóvel', period: '2018', scope: 'Sprint de design UX orientado a concessionários' },
-      { client: 'Comercializadora de energia', industry: 'Energia', period: '2020–2022', scope: 'App de fidelização com gamificação (2021–2022) e website do programa (2020–2022), a premiar hábitos sustentáveis', link: { to: '/work/edp-planeta-zero', label: 'Ver case study' } },
-      { client: 'Grupo imobiliário', industry: 'Imobiliário', period: '2021–2022', scope: 'Revamp digital de website imobiliário, com pesquisa e avaliação mais inteligentes', link: { to: '/work/era-revamp', label: 'Ver case study' } },
+      { client: 'Comercializadora de energia', industry: 'Energia', period: '2020–2022', scope: 'App de fidelização com gamificação (2021–2022) e website do programa (2020–2022), a premiar hábitos sustentáveis', link: { to: '/work/edp-planeta-zero', label: 'Ver caso' } },
+      { client: 'Grupo imobiliário', industry: 'Imobiliário', period: '2021–2022', scope: 'Revamp digital de website imobiliário, com pesquisa e avaliação mais inteligentes', link: { to: '/work/era-revamp', label: 'Ver caso' } },
       { client: 'Vários clientes', industry: 'Múltiplas', period: '2018–2023', scope: 'Facilitação de workshops, design sprints, auditorias de UX' },
     ],
   },
@@ -103,7 +104,7 @@ export default function Journey() {
       <div className="journey-head" style={{ position: 'relative', padding: 'clamp(172px,15vw,188px) 20px 20px', maxWidth: 1200, margin: '0 auto' }}>
         <div style={{ position: 'absolute', top: 40, right: -220, width: 500, height: 500, borderRadius: '50%', background: 'radial-gradient(circle, rgba(200,216,255,0.28), transparent 70%)', filter: 'blur(75px)', zIndex: -1 }} />
         <div style={{ maxWidth: 900 }}>
-          <h1 style={{ fontSize: 'clamp(30px,4vw,46px)', fontWeight: 800, letterSpacing: '-0.02em', color: 'var(--ink-headline)', margin: 0 }}>{t.title}</h1>
+          <h1 style={{ fontSize: 'clamp(30px,4vw,46px)', fontWeight: 800, letterSpacing: '-0.02em', color: 'var(--ink-headline)', margin: 0 }}>{t.title}<TitleStop /></h1>
         </div>
       </div>
 

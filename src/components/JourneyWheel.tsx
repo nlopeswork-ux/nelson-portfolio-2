@@ -55,6 +55,14 @@ export default function JourneyWheel({ items, label }: { items: WheelItem[]; lab
       el.style.setProperty('--jw-v', vTop.toFixed(3))
       el.style.setProperty('--jw-e', vEnd.toFixed(3))
       el.style.visibility = vEnd <= 0 ? 'hidden' : 'visible'
+      // the wheel lives only between the page heading and the footer: clip it top and bottom
+      const head = document.querySelector<HTMLElement>('.journey-head')
+      const foot = document.querySelector<HTMLElement>('.journey-page > :last-child')
+      const wr = el.getBoundingClientRect()
+      const ct = head ? Math.min(wr.height, Math.max(0, head.getBoundingClientRect().bottom - wr.top)) : 0
+      const cb = foot ? Math.min(wr.height, Math.max(0, wr.bottom - foot.getBoundingClientRect().top)) : 0
+      el.style.setProperty('--jw-ct', ct.toFixed(1) + 'px')
+      el.style.setProperty('--jw-cb', cb.toFixed(1) + 'px')
     }
     // give the first and last title room to reach the middle of the screen, so the dot is on line at both ends
     const layout = () => {

@@ -25,9 +25,9 @@ const copy = {
     stats: [
       { value: '7', label: 'stages in the pipeline' },
       { value: '5', label: 'predefined paths' },
-      { value: '4', label: 'human checkpoints' },
+      { outcome: true, value: '4', label: 'human checkpoints' },
     ],
-    hookTitle: 'The Hook',
+    hookTitle: 'The hook',
     hook: [
       'Ask an AI agent for "a page to show my work" and it will happily build one. It will also decide the audience, the goal and the structure on its own, and you only find out when the result is wrong.',
       'The problem was not the quality of the output. It was that every decision the agent made for me was invisible. In design work, an invisible decision is the most expensive kind, because everything built on top of it has to be redone when it turns out to be wrong.',
@@ -104,9 +104,9 @@ const copy = {
     stats: [
       { value: '7', label: 'etapas no pipeline' },
       { value: '5', label: 'percursos predefinidos' },
-      { value: '4', label: 'checkpoints humanos' },
+      { outcome: true, value: '4', label: 'checkpoints humanos' },
     ],
-    hookTitle: 'O Ponto de Partida',
+    hookTitle: 'O ponto de partida',
     hook: [
       'Pede a um agente de IA "uma página para mostrar o meu trabalho" e ele constrói uma sem hesitar. Também decide sozinho o público, o objetivo e a estrutura, e só descobres quando o resultado está errado.',
       'O problema não era a qualidade do resultado. Era que todas as decisões que o agente tomava por mim eram invisíveis. Em design, uma decisão invisível é a mais cara, porque tudo o que se constrói por cima tem de ser refeito quando se revela errada.',
@@ -149,12 +149,12 @@ const copy = {
       { name: 'Teste', desc: 'Decidir o que corrigir e o que aceitar como risco.' },
     ],
     usedTitle: 'Onde já foi usado',
-    usedIntro: 'Dois case studies deste site ligam-se ao plugin.',
+    usedIntro: 'Dois casos deste site ligam-se ao plugin.',
     used: [
       { to: '/work/intelliforge', image: intelliforgeImg, category: 'Serviços Financeiros', name: 'IntelliForge SR2R', desc: 'O processo seguido neste projeto é o que o plugin formaliza: brief primeiro, pressupostos visíveis, checkpoints humanos.' },
       { to: '/work/design-system', image: dsImg, category: 'Plataforma Interna', name: 'Design System Interno', desc: 'A base de estrutura de UI. O plugin constrói ecrãs a partir dos tokens e das especificações de componentes deste sistema, em vez de suposições.' },
     ],
-    usedCta: 'Ver a case study completa',
+    usedCta: 'Ver o caso completo',
     statusTitle: 'Em que ponto está',
     status: [
       'O repositório é privado por agora. Estou a testar o plugin em trabalho real, incluindo esta página do portfólio, e a refiná-lo antes de o tornar público.',

@@ -11,7 +11,7 @@ const H2 = { fontSize: 'clamp(20px,3vw,26px)' as const, fontWeight: 800, letterS
 const copy = {
   en: {
     title: 'Internal Design System',
-    description: 'Building an internal design platform that unified structure and components across projects, cutting redundant rebuild work and accelerating delivery — then evolving that same foundation from documentation a designer could read into a structured source an AI agent can read too.',
+    description: 'Building an internal design platform that unified structure and components across projects, cutting redundant rebuild work and accelerating delivery. Then evolving that same foundation from documentation a designer could read into a structured source an AI agent can read too.',
     meta: [
       { label: 'Role', value: 'Lead Product Designer' },
       { label: 'Timeline', value: '2023 — Present' },
@@ -23,16 +23,16 @@ const copy = {
     stats: [
       { value: '15', label: 'projects audited' },
       { value: '2+', label: 'live projects adopting the system' },
-      { value: '25%', label: 'faster delivery on flagship pilot' },
+      { outcome: true, value: '25%', label: 'faster delivery on flagship pilot' },
     ],
-    hookTitle: 'The Hook',
+    hookTitle: 'The hook',
     hook: [
       "By 2023, the design team had accumulated three years of project-specific component libraries, each built in isolation, each solving the same problems differently. A button in one engagement looked nothing like a button in another. A data table in one project shared no structure with the same pattern elsewhere. Every new engagement started from scratch, rebuilding foundations the team had built — and rebuilt — many times before.",
       "The cost was invisible in any single project but enormous in aggregate: an estimated 30–40% of designer time on every engagement was spent rebuilding components that already existed somewhere in the team's Figma library history, but couldn't be safely reused because their quality, accessibility, and documentation were inconsistent.",
     ],
     phase1Title: 'Phase 1 — Building the Foundation',
     phase1Intro: "Phase 1 had one job: turn three years of scattered, one-off component libraries into a single, governed platform — audited from real usage, categorised and prioritised by actual impact, designed to be agnostic of any one project's branding or platform, and documented well enough that a designer who'd never touched the system could pick it up unassisted.",
-    auditingTitle: 'Auditing 15 Projects',
+    auditingTitle: 'Auditing 15 projects',
     inflationHeadline: '74% inflation, one funnel',
     inflationNote: 'Raw component libraries funneled to 43 real templates',
     auditIntro: 'Rather than starting from new designs, the process began with a structured audit of the existing project ecosystem — tracing every artifact from raw inventory to reusable pattern:',
@@ -52,7 +52,7 @@ const copy = {
       { label: 'Layouts', desc: 'Dashboards, detail views, forms, listing pages, empty states' },
       { label: 'Structure', desc: 'Grid usage, spacing, autolayout adoption, naming conventions' },
     ],
-    categorisingTitle: 'Categorising and Prioritising Components',
+    categorisingTitle: 'Categorising and prioritising components',
     categorisingIntro: 'The audit produced a prioritised component backlog — 120 candidate components ranked by frequency of use, cross-project relevance, and rebuild cost, then sorted into three tiers.',
     auditColumns: ['Tier', 'Components', 'Criteria'],
     tierRows: [
@@ -60,7 +60,7 @@ const copy = {
       { tier: 'Core', n: '52', criteria: 'Used in >70% of projects' },
       { tier: 'Extended', n: '40', criteria: 'Domain-specific but reusable with theming' },
     ],
-    agnosticTitle: 'Agnostic Project Design',
+    agnosticTitle: 'Agnostic project design',
     agnosticIntro: 'The system was intentionally split into two layers, so that consistency and flexibility could coexist rather than compete. The core structure never changed — only what sat on top of it did.',
     coreLabel: 'Core Platform (fixed)',
     coreLines: [
@@ -76,14 +76,14 @@ const copy = {
       '— Domain terminology',
       '— Project-specific layout variations for ambitious, larger-scope work',
     ],
-    judgmentTitle: 'Judgment Calls',
+    judgmentTitle: 'Judgment calls',
     judgmentIntro: "A shared design system isn't built from clean data. These are three calls made with incomplete information, and why.",
     judgmentCalls: [
       { n: '01', name: 'Reclassifying a catch-all category', desc: 'A category holding 138 miscellaneous items ("Others") was blocking Tier 1 work — it mixed chat widgets, status badges, loading states, and navigation fragments with no shared pattern. Rather than promote it as-is, I split it into eight named subcategories before any component was built, so the library wouldn\'t inherit an uncategorized "junk drawer."' },
       { n: '02', name: 'Deciding not to inherit a weak category', desc: 'Data visualization components were underrepresented relative to how central dashboards are to the product surface. Instead of promoting what little existed, I flagged charts as a gap requiring a dedicated capture pass — treating "coverage exists" and "coverage is adequate" as two different questions.' },
       { n: '03', name: 'Converting screens into variants, not components', desc: 'One recurring pattern showed up as five near-identical screens (differing only by an error state and its messaging). Rather than build five components, I modeled it as one component with three variant properties — state, illustration, and message — collapsing duplication at the architecture level instead of the documentation level.' },
     ],
-    principlesTitle: 'Design Principles',
+    principlesTitle: 'Design principles',
     principles: [
       { n: '01', name: 'Platform-agnostic tokens', desc: 'Design tokens stored as Figma Variables and exported as JSON — consumable by OutSystems, React, and any future platform without a design rework.' },
       { n: '02', name: 'Composition over configuration', desc: 'Components expose a small surface area of props. Complexity lives in composition — combining atoms into molecules — rather than in a single component trying to handle 40 variants.' },
@@ -126,7 +126,7 @@ const copy = {
   },
   pt: {
     title: 'Design System Interno',
-    description: 'Construção de uma plataforma de design interna que unificou estrutura e componentes entre projetos, reduzindo trabalho redundante de reconstrução e acelerando a entrega — evoluindo depois essa mesma base de documentação legível por um designer para uma fonte estruturada que um agente de IA também consegue ler.',
+    description: 'Construção de uma plataforma de design interna que unificou estrutura e componentes entre projetos, reduzindo trabalho redundante de reconstrução e acelerando a entrega. Depois, evoluindo essa mesma base de documentação legível por um designer para uma fonte estruturada que um agente de IA também consegue ler.',
     meta: [
       { label: 'Função', value: 'Lead Product Designer' },
       { label: 'Duração', value: '2023 — Presente' },
@@ -138,16 +138,16 @@ const copy = {
     stats: [
       { value: '15', label: 'projetos auditados' },
       { value: '2+', label: 'projetos em produção a adotar o sistema' },
-      { value: '25%', label: 'entrega mais rápida no piloto principal' },
+      { outcome: true, value: '25%', label: 'entrega mais rápida no piloto principal' },
     ],
-    hookTitle: 'O Ponto de Partida',
+    hookTitle: 'O ponto de partida',
     hook: [
       'Em 2023, a equipa de design tinha acumulado três anos de bibliotecas de componentes específicas de cada projeto, cada uma construída isoladamente, cada uma a resolver os mesmos problemas de forma diferente. Um botão numa colaboração não se parecia em nada com um botão noutra. Uma tabela de dados num projeto não partilhava estrutura nenhuma com o mesmo padrão noutro lado. Cada nova colaboração começava do zero, reconstruindo fundações que a equipa já tinha construído — e reconstruído — várias vezes antes.',
       "O custo era invisível em qualquer projeto isolado, mas enorme em conjunto: estima-se que 30–40% do tempo dos designers em cada colaboração era gasto a reconstruir componentes que já existiam algures no histórico de bibliotecas Figma da equipa, mas que não podiam ser reutilizados com segurança porque a sua qualidade, acessibilidade e documentação eram inconsistentes.",
     ],
     phase1Title: 'Fase 1 — Construir a Fundação',
     phase1Intro: "A Fase 1 tinha um único objetivo: transformar três anos de bibliotecas de componentes dispersas e pontuais numa única plataforma governada — auditada a partir do uso real, categorizada e priorizada por impacto real, desenhada para ser agnóstica em relação à marca ou plataforma de qualquer projeto específico, e documentada o suficiente para que um designer que nunca tivesse usado o sistema a conseguisse adotar sem ajuda.",
-    auditingTitle: 'Auditoria a 15 Projetos',
+    auditingTitle: 'Auditoria a 15 projetos',
     inflationHeadline: '74% de inflação, um só funil',
     inflationNote: 'Bibliotecas de componentes brutas filtradas para 43 templates reais',
     auditIntro: 'Em vez de começar por novos designs, o processo começou com uma auditoria estruturada ao ecossistema de projetos existente — a rastrear cada artefacto desde o inventário bruto até ao padrão reutilizável:',
@@ -167,7 +167,7 @@ const copy = {
       { label: 'Layouts', desc: 'Dashboards, vistas de detalhe, formulários, páginas de listagem, estados vazios' },
       { label: 'Estrutura', desc: 'Uso de grelha, espaçamento, adoção de autolayout, convenções de nomenclatura' },
     ],
-    categorisingTitle: 'Categorizar e Priorizar Componentes',
+    categorisingTitle: 'Categorizar e priorizar componentes',
     categorisingIntro: 'A auditoria produziu um backlog de componentes priorizado — 120 componentes candidatos ordenados por frequência de uso, relevância entre projetos e custo de reconstrução, depois organizados em três tiers.',
     auditColumns: ['Tier', 'Componentes', 'Critério'],
     tierRows: [
@@ -175,7 +175,7 @@ const copy = {
       { tier: 'Core', n: '52', criteria: 'Usado em mais de 70% dos projetos' },
       { tier: 'Extended', n: '40', criteria: 'Específico de domínio mas reutilizável com theming' },
     ],
-    agnosticTitle: 'Design de Projeto Agnóstico',
+    agnosticTitle: 'Design de projeto agnóstico',
     agnosticIntro: 'O sistema foi deliberadamente dividido em duas camadas, para que consistência e flexibilidade pudessem coexistir em vez de competir. A estrutura central nunca mudava — só o que assentava sobre ela.',
     coreLabel: 'Plataforma Core (fixa)',
     coreLines: [
@@ -191,14 +191,14 @@ const copy = {
       '— Terminologia de domínio',
       '— Variações de layout específicas de projeto para trabalho mais ambicioso',
     ],
-    judgmentTitle: 'Decisões Difíceis',
+    judgmentTitle: 'Decisões difíceis',
     judgmentIntro: 'Um design system partilhado não se constrói a partir de dados limpos. Estas são três decisões tomadas com informação incompleta, e porquê.',
     judgmentCalls: [
       { n: '01', name: 'Reclassificar uma categoria "saco de gatos"', desc: 'Uma categoria com 138 itens diversos ("Outros") estava a bloquear o trabalho do Tier 1 — misturava widgets de chat, badges de estado, estados de loading e fragmentos de navegação sem qualquer padrão comum. Em vez de a promover tal como estava, dividi-a em oito subcategorias nomeadas antes de qualquer componente ser construído, para que a biblioteca não herdasse uma "gaveta de tralha" sem categorização.' },
       { n: '02', name: 'Decidir não herdar uma categoria fraca', desc: 'Os componentes de visualização de dados estavam sub-representados face à centralidade dos dashboards na superfície do produto. Em vez de promover o pouco que existia, assinalei os gráficos como uma lacuna que exigia um levantamento dedicado — tratando "existe cobertura" e "a cobertura é adequada" como duas perguntas diferentes.' },
       { n: '03', name: 'Converter ecrãs em variantes, não em componentes', desc: 'Um padrão recorrente aparecia como cinco ecrãs quase idênticos (diferindo apenas num estado de erro e na sua mensagem). Em vez de construir cinco componentes, modelei-o como um único componente com três propriedades de variante — estado, ilustração e mensagem — eliminando a duplicação ao nível da arquitetura, não da documentação.' },
     ],
-    principlesTitle: 'Princípios de Design',
+    principlesTitle: 'Princípios de design',
     principles: [
       { n: '01', name: 'Tokens agnósticos de plataforma', desc: 'Design tokens guardados como Figma Variables e exportados em JSON — consumíveis pelo OutSystems, React e qualquer plataforma futura, sem refazer o design.' },
       { n: '02', name: 'Composição em vez de configuração', desc: 'Os componentes expõem uma área de props reduzida. A complexidade vive na composição — combinar átomos em moléculas — em vez de um único componente a tentar lidar com 40 variantes.' },
@@ -229,7 +229,7 @@ const copy = {
     afterLabel: 'Depois (legível por agente)',
     afterText: 'variant: destructive · valid_contexts: [standalone_action] · invalid_contexts: [unreviewed_confirmation] · fallback: secondary',
     phase2Link: 'Essa mesma estrutura serve agora de base de UI ao plugin Agentic UX Flow, que a lê ao construir ecrãs.',
-    phase2LinkLabel: 'Ver o case study do Agentic UX Flow',
+    phase2LinkLabel: 'Ver o caso Agentic UX Flow',
     phase2Closing: 'A Fase 2 está em produção hoje, a potenciar uma iniciativa interna para definir um novo produto acelerador de entrega de plataformas digitais — usando o DS como a fundação estruturada que um agente de IA lê para gerar páginas e protótipos, não apenas um designer humano.',
     resultsTitle: 'Resultados',
     results: [

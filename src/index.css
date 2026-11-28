@@ -16,6 +16,7 @@
      --color-accent-icon (3.5:1) is the minimum for arrows/icons; --color-accent-text (5.2:1) passes AA for small text. */
   /* Index numbers (01, 02…): a desaturated slate blue so they read as labels, not actions (7.5:1 on white, AAA) */
   --color-index: #46537F;
+  --color-thread: #E2E8FB; /* the lilac thread: path, process, selection (the logo's pill) */
   --color-accent: #FF6F00;
   --color-accent-icon: #E65F00;
   --color-accent-text: #C2410C;
@@ -376,11 +377,11 @@ input::placeholder { color: #6B7086; }
   bottom: 0.02em;
   height: 0.4em;
   border-radius: 999px;
-  background: rgba(61,99,224,0.2);
+  background: var(--color-thread);
   z-index: -1;
 }
 @media (max-width: 900px) {
-  .hero-float-enter, .hero-accent, .hero-bulb-halo { display: none; }
+  .hero-float-enter, .hero-accent { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -502,8 +503,8 @@ input::placeholder { color: #6B7086; }
 @media (hover: hover) and (pointer: fine) {
   .method-card:hover { transform: translateY(-4px); }
 }
-.method-card-title { font-size: 17px; font-weight: 700; }
-.method-card-subtitle { font-size: 13px; font-weight: 500; margin-top: 2px; }
+.method-card-title { font-size: 17px; font-weight: 700; color: #12141F; }
+.method-card-subtitle { font-size: 14px; font-weight: 500; margin-top: 2px; color: #5A5F73; }
 
 /* ── Certifications marquee (About page) ── */
 .cert-marquee {
@@ -1089,19 +1090,6 @@ input::placeholder { color: #6B7086; }
    Orange only marks emphasis: dots, short bars, halos and hover/arrow details.
    Hover effects are gated to real pointers; focus-visible keeps the blue ring. */
 
-/* Homepage hero: soft halo behind the orange top-left accent */
-.hero-bulb-halo {
-  position: absolute;
-  z-index: 0;
-  top: 47px;
-  right: calc(7% - 93px);
-  width: 200px;
-  height: 200px;
-  border-radius: 50%;
-  background: radial-gradient(circle, var(--color-accent-halo), transparent 70%);
-  pointer-events: none;
-}
-
 /* Small dot beside a label / page title */
 .label-with-dot { display: flex; align-items: center; gap: 8px; }
 .label-dot,
@@ -1113,7 +1101,9 @@ input::placeholder { color: #6B7086; }
   background: var(--color-accent);
   flex-shrink: 0;
 }
-.title-dot { width: 0.22em; height: 0.22em; margin-right: 0.3em; vertical-align: 0.1em; }
+/* the logo's dot at the end of a sentence-title (see TitleStop) */
+.title-stop { display: inline-block; width: 0.16em; height: 0.16em; margin-left: 0.05em; border-radius: 50%; background: var(--color-accent); vertical-align: baseline; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
 /* Case study section headings: Hook / Impact / Decisions */
 .cs-h2-mark { display: flex; align-items: center; gap: 12px; }
@@ -1145,25 +1135,7 @@ input::placeholder { color: #6B7086; }
 .tl-marker-current { width: 10px; height: 10px; background: var(--color-accent); box-shadow: 0 0 0 4px var(--color-accent-soft); }
 .tl-marker-milestone { width: 8px; height: 8px; border: 2px solid var(--color-accent); }
 
-/* About: philosophy list dots + short rule under the pull quote */
-.philosophy-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--color-accent);
-  flex-shrink: 0;
-  transition: transform 160ms var(--ease-out);
-}@media (hover: hover) and (pointer: fine) {
-
-.philosophy-row:hover .philosophy-dot { transform: scale(1.35); }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .hero-bulb-halo { animation: none; }
-  .philosophy-dot { transition: none; }@media (hover: hover) and (pointer: fine) {
-
-  .philosophy-row:hover .philosophy-dot { transform: none; }
-}
 }
 
 /* Breadcrumb: one absolute slot under the nav pill, identical on every page below home. */
@@ -1312,7 +1284,7 @@ html { scrollbar-gutter: stable; }
 /* Footer animated wordmark */
   .nl-logo {
     --nl-ink: #002FA7;
-    --nl-pill: #E8ECFA;
+    --nl-pill: var(--color-thread);
     --nl-dot: #FF6F00;
     /* curvas do Emil Kowalski */
     --nl-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1); /* movimento no ecrã */
@@ -1479,11 +1451,6 @@ html { scrollbar-gutter: stable; }
    drops that white into the page background, so it sits on the hero like the rest of the content. */
 .hv1-hero-media { position: relative; isolation: isolate; aspect-ratio: 5 / 4; margin-right: -32px; background: #FFFFFF; }
 .hv1-hero-media video { display: block; width: 100%; height: 100%; object-fit: contain; }
-/* Two-tone glow centred on the orange dot: a wide blue blob underneath, an orange core on top.
-   Both are children of the dot, so they paint above the video (no blend mode, no seam). */
-.hero-dot-halo::before, .hero-dot-halo::after { content: ""; position: absolute; left: 50%; top: 50%; border-radius: 50%; transform: translate(-50%, -50%); pointer-events: none; }
-.hero-dot-halo::before { width: 520px; height: 520px; background: radial-gradient(circle, rgba(168,191,255,0.38), rgba(220,232,255,0.12) 55%, transparent 72%); z-index: -2; }
-.hero-dot-halo::after { width: 200px; height: 200px; background: radial-gradient(circle, var(--color-accent-halo), transparent 70%); z-index: -1; }
 @media (max-width: 900px) {
   .hv1-hero-grid { grid-template-columns: minmax(0, 1fr); }
   .hv1-hero-media { width: 100%; max-width: 720px; }
@@ -1526,14 +1493,18 @@ html { scrollbar-gutter: stable; }
 /* About portrait: tall card on desktop, wide face-centred crop on mobile (less vertical scroll) */
 .about-photo-wrap { position: relative; flex: 0 0 auto; width: min(320px, 100%); animation: floatSlow 9s ease-in-out infinite; }
 .about-photo { width: 100%; height: 480px; }
-.about-brush { position: absolute; right: -40px; bottom: -26px; width: 200px; height: auto; transform: rotate(-6deg); pointer-events: none; z-index: 2; opacity: calc(0.85 * min(1, var(--brush-p, 1) * 6)); }
+/* the thread: starts on the photo's bottom-right corner and runs out onto the white page (not over the jacket) */
+.about-brush { position: absolute; right: -26px; bottom: -78px; width: 200px; height: auto; pointer-events: none; z-index: 2; opacity: calc(0.9 * min(1, var(--brush-p, 1) * 6)); overflow: visible; }
+.about-brush-dot { fill: var(--color-accent); opacity: 0; transform-box: fill-box; transform-origin: center; transform: scale(0.5); transition: opacity 240ms var(--ease-out), transform 420ms var(--ease-out-back); }
+.about-photo-wrap.brush-done .about-brush-dot { opacity: 1; transform: scale(1); }
+@media (prefers-reduced-motion: reduce) { .about-brush-dot { transition: none; } }
 /* the stroke is drawn along its path as the page scrolls (--brush-p set from JS) */
 .about-brush path { stroke-dasharray: 1 1.02; stroke-dashoffset: calc(1 - var(--brush-p, 1)); }
 .about-photo img { object-position: center top; }
 @media (max-width: 760px) {
   .about-photo-wrap { width: 100%; animation: none; }
   .about-photo { height: auto; aspect-ratio: 16 / 10; }
-  .about-brush { right: -8px; bottom: -16px; width: 120px; }
+  .about-brush { right: 4px; bottom: -64px; width: 150px; }
   .about-photo img { object-position: 52% 34%; }
 }
 
@@ -1740,13 +1711,13 @@ html { scrollbar-gutter: stable; }
 .callout > p:first-of-type { font-size: 19px; line-height: 1.55; font-weight: 500; color: var(--ink-headline); }
 .callout > p:last-child { margin-bottom: 0; }
 .quote { margin: 0 0 32px; max-width: 62ch; }
-.quote::before { content: '\201C'; display: block; font-family: Georgia, 'Times New Roman', serif; font-size: 44px; line-height: 1; height: 26px; color: var(--color-index); opacity: 0.5; }
-.quote blockquote { margin: 0; font-family: Georgia, 'Times New Roman', serif; font-style: italic; font-size: 19px; line-height: 1.5; color: #2A2F3A; }
+.quote::before { content: '\201C'; display: block; font-family: var(--font-display); font-weight: 800; font-size: 48px; line-height: 1; height: 28px; color: var(--color-primary); }
+.quote blockquote { margin: 0; font-family: var(--font-display); font-weight: 600; font-style: normal; font-size: 19px; line-height: 1.5; letter-spacing: -0.01em; color: #2A2F3A; }
 .quote figcaption { margin-top: 10px; font-size: 14px; line-height: 1.4; color: #5A5F73; }
-.quote--card { margin: 0 0 14px; padding: 14px 16px; border-radius: 12px; background: rgba(0, 47, 167, 0.05); }
-.quote--card::before { font-size: 30px; height: 18px; }
-.quote--card blockquote { font-size: 16px; }
-.quote--card figcaption { font-size: 13px; margin-top: 6px; }
+.quote--card { margin: 4px 0 16px; padding: 0; border-radius: 0; background: none; }
+.quote--card::before { display: none; }
+.quote--card blockquote { font-family: 'Inter', -apple-system, sans-serif; font-style: normal; font-weight: 400; font-size: 15px; line-height: 1.6; letter-spacing: 0; color: #4A4F63; }
+.quote--card figcaption { font-size: 14px; line-height: 1.4; color: #6B7086; margin-top: 6px; }
 .quote--sm { margin: 0 0 14px; }
 .quote--sm::before { font-size: 34px; height: 20px; }
 .quote--sm blockquote { font-size: 16px; }
@@ -1761,11 +1732,11 @@ html { scrollbar-gutter: stable; }
 .jw { display: none; }
 @media (min-width: 1100px) {
   :root { --jw-r: clamp(300px, 36vw, 500px); }
-  .jw { --jw-step: 30deg; display: block; position: fixed; left: 0; top: 50%; width: var(--jw-r); height: calc(var(--jw-r) * 2); margin-top: calc(var(--jw-r) * -1); z-index: 0; overflow: hidden; pointer-events: none; opacity: var(--jw-e, 1); }
+  .jw { --jw-step: 30deg; display: block; position: fixed; left: 0; top: 50%; width: var(--jw-r); height: calc(var(--jw-r) * 2); margin-top: calc(var(--jw-r) * -1); z-index: 0; overflow: hidden; pointer-events: none; opacity: var(--jw-e, 1); clip-path: inset(var(--jw-ct, 0px) 0 var(--jw-cb, 0px) 0); }
   .jw-disc { position: absolute; left: calc(var(--jw-r) * -1); top: 0; width: calc(var(--jw-r) * 2); height: 100%; border-radius: 50%; }
   /* a thick, soft-blue line in the weight of the logo strokes; the role dots sit on it */
   /* same blue as the selected menu pill; the line is about twice the active dot, as the logo's bar is to its orange dot */
-  .jw-ticks { position: absolute; inset: 8px; border-radius: 50%; border: 22px solid #F2F6FF; opacity: var(--jw-v, 0); transform: translateX(calc((1 - var(--jw-v, 0)) * -48px)); }
+  .jw-ticks { position: absolute; inset: 8px; border-radius: 50%; border: 22px solid var(--color-thread); opacity: var(--jw-v, 0); transform: translateX(calc((1 - var(--jw-v, 0)) * -48px)); }
   .jw-item { position: absolute; left: 0; top: 50%; width: 0; height: 0; transform: rotate(calc((var(--i) - var(--f, 0)) * var(--jw-step))); will-change: transform, opacity; }
   .jw-dot { position: absolute; left: calc(var(--jw-r) - 19px); top: 0; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: #FFFFFF; border: 2px solid #9DB3F2; box-sizing: border-box; opacity: var(--jw-v, 0); transition: transform 240ms var(--ease-out), background-color 240ms var(--ease-out), border-color 240ms var(--ease-out); }
   .jw-item.active .jw-dot { transform: scale(1.5); background: var(--color-accent); border-color: var(--color-accent); }

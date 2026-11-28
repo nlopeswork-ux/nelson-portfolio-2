@@ -41,7 +41,7 @@ const H2 = { fontSize: 'clamp(20px,3vw,26px)' as const, fontWeight: 800, letterS
 const copy = {
   en: {
     title: 'IntelliForge SR2R',
-    description: 'Designing a governed, ontology-driven Intelligent Financial Close system that transforms 200 manual month-end close cycles into a scalable, auditable decision engine — and builds the evidence base for a 10× volume bid.',
+    description: 'Designing a governed, ontology-driven Intelligent Financial Close system that transforms 200 manual month-end close cycles into a scalable, auditable decision engine. It also builds the evidence base for a 10× volume bid.',
     meta: [
       { label: 'Role', value: 'Product Designer (UX/UI)' },
       { label: 'Client', value: 'Global energy company' },
@@ -53,17 +53,17 @@ const copy = {
     stats: [
       { value: '200', label: 'franchise dealers in monthly scope' },
       { value: '60–90 min', label: 'analyst time per franchise, per cycle' },
-      { value: '8', label: 'decision capabilities designed and shipped' },
+      { outcome: true, value: '8', label: 'decision capabilities designed and shipped' },
     ],
     showcaseLabel: 'Prototype showcase',
-    hookTitle: 'The Hook',
+    hookTitle: 'The hook',
     hook1: "Every month, 200 third-party retail franchise dealers submit financial data to the client's Record-to-Report managed service — trial balances, account schedules, and supporting documents loaded into Microsoft Business Central. Every month, client analysts manually ingest every file, map every local dealer account code to the client's corporate Chart of Accounts, reconcile discrepancies, investigate anomalies, propose journal entries, and govern what gets posted — against a hard month-end close deadline that waits for no one.",
     hookEmphasis: "The process works. The economics don't.",
     hook2: "At 60–90 minutes of analyst time per franchise per cycle, the engagement consumes up to 300 analyst-hours every single month. The cost of the 200th franchise equals the cost of the first. Nothing compounds. When the client's Mobility division — roughly 10× the current engagement in scale — issued a bid invitation, the engagement team faced a structural problem: winning that contract and delivering it manually would require 10× the headcount. Winning it on a cost basis was not commercially viable.",
     hook3: 'IntelliForge SR2R is an ontology-driven Decision Twin — a governed control layer sitting on top of Business Central — that ingests submissions, maps accounts with confidence scoring, scores close readiness, predicts risk, estimates the cost of inaction, generates intervention plans, automates governed journal entries, and maintains a complete, reproducible audit trail. Eight decision capabilities. One system. Near-zero marginal cost of scale.',
-    researchTitle: 'Outlining the Research',
+    researchTitle: 'Outlining the research',
     researchIntro: 'Discovery ran five parallel tracks across the first three weeks — starting with an independent audit of the system IntelliForge would sit on top of.',
-    auditTitle: 'Baseline UX Audit — The Legacy Business Central Portal',
+    auditTitle: 'Baseline UX audit: the legacy Business Central portal',
     auditBody: 'An independent UX audit of the existing Microsoft Dynamics 365 Business Central portal, deliberately conducted by someone with no day-to-day operational familiarity — unfamiliarity treated as a methodological asset, since experienced users stop perceiving friction that has become routine.',
     auditStats: [['26', 'usability findings logged'], ['13', 'rated critical severity'], ['5', 'structural root causes identified']],
     auditColumns: ['Finding', 'Severity', 'Operational Impact'],
@@ -85,7 +85,7 @@ const copy = {
       'The root problem wasn\'t the volume of work — it was that all mapping knowledge, validation rules, and escalation logic lived in analyst memory and spreadsheets. Nothing accumulated into institutional knowledge.',
       "The secondary finding reshaped the product's commercial framing: the Account Partner's real audience wasn't the delivery team — it was the client's bid committee. The hero screen wasn't the analyst workbench; it was a Simulation Mode proving the model could scale to 2,000 franchises at near-zero marginal cost.",
     ],
-    personasTitle: 'Define — Personas and Decision Maps',
+    personasTitle: 'Define: personas and decision maps',
     personasIntro: 'Three personas drove every design decision. Designing a screen without asking "which persona is sitting in front of this?" was treated as a process failure.',
     personaLabel: 'Persona',
     personas: [
@@ -108,7 +108,7 @@ const copy = {
         implication: 'Design implication: a journal-anchored navigator, with every governing rule shown inline as a human-readable citation.',
       },
     ],
-    iaTitle: 'Information Architecture — The 7-Tab Control Plane',
+    iaTitle: 'Information architecture: the 7-tab control plane',
     iaIntro: 'Rather than one monolithic dashboard, the control plane was organised around the persona-decision matrix — which decisions belong to whom, at which stage of the cycle.',
     tabsColumns: ['Tab', 'Persona', 'Core Decision Served'],
     tabs: [
@@ -120,7 +120,7 @@ const copy = {
       { tab: 'Simulation Mode', persona: 'Account Partner', decision: 'What does cost look like at 2,000 franchises?' },
       { tab: 'Audit & Trace', persona: 'Client Finance Manager', decision: 'Where did this journal entry come from?' },
     ],
-    keyDecisionsTitle: 'Key Feature Decisions — and What We Rejected',
+    keyDecisionsTitle: 'Key feature decisions and what we rejected',
     keyDecisionsIntro: "Every significant feature went through rejected directions before landing — that's where the actual design thinking lives.",
     rejectedLabel: 'Rejected — ',
     shippedLabel: 'Shipped: ',
@@ -152,9 +152,9 @@ const copy = {
       },
     ],
     archPrincipleLabel: 'Architecture Principle',
-    archPrincipleTitle: 'Deterministic-First / LLM-Second',
+    archPrincipleTitle: 'Deterministic-First / LLM-second',
     archPrincipleBody: "Every score, flag, and decision is computed from defined formulas with inspectable inputs. The LLM only generates the text of intervention plans and powers the agent chat — it cannot modify a number, post a journal, or override a rule. Every LLM output is labelled \"Suggested plan — review before actioning.\" The system assists; humans govern.",
-    testingTitle: 'Prototypes and Design Iterations — Three Rounds of Testing',
+    testingTitle: 'Prototypes and design iterations: three rounds of testing',
     testingRounds: [
       {
         title: 'Round 1 — Internal Analyst Testing',
@@ -181,7 +181,7 @@ const copy = {
     methodTitle: 'The method behind it',
     method: 'The way this case was run, with a brief first, assumptions kept visible and a human decision at each checkpoint, is the process I later formalised as the Agentic UX Flow plugin.',
     methodLink: 'See the Agentic UX Flow case study',
-    impactTitle: 'Concluding with Impact',
+    impactTitle: 'Concluding with impact',
     impactIntro: 'Delivered as a fully validated, development-ready prototype at the end of 14 weeks: a 7-tab control plane, 5 decision engines, 20 FastAPI endpoints, 195 automated tests, and 600 synthetic artifact files covering 12 franchises × 12 months.',
     kpiColumns: ['KPI', 'Baseline', 'Result / Target'],
     kpiRows: [
@@ -196,7 +196,7 @@ const copy = {
     ],
     quote: 'The confidence scoring changed how fast the team could move — cases that sat in review for a day now clear in minutes.',
     quoteAttrib: '— Head of Delivery, the client',
-    nextTitle: "What's Next",
+    nextTitle: "What's next",
     next: [
       'Phase 2 replaces the synthetic dataset with a live Business Central connection and adds persistent storage, authentication, and role-based access control — the test architecture was written to be data-source-agnostic, making this a configuration change, not a rewrite.',
       'Phase 3 brings Mobility-division onboarding: a gain-share commercial module converting Simulation Mode from a demo tool into a live dashboard tracking actual versus projected margin differential.',
@@ -205,7 +205,7 @@ const copy = {
   },
   pt: {
     title: 'IntelliForge SR2R',
-    description: 'Desenho de um sistema de Fecho Financeiro Inteligente, governado e orientado por ontologia, que transforma 200 ciclos de fecho mensal manuais num motor de decisão escalável e auditável — e constrói a base de evidência para uma proposta de 10× o volume.',
+    description: 'Desenho de um sistema de Fecho Financeiro Inteligente, governado e orientado por ontologia, que transforma 200 ciclos de fecho mensal manuais num motor de decisão escalável e auditável. Constrói ainda a base de evidência para uma proposta de 10× o volume.',
     meta: [
       { label: 'Função', value: 'Product Designer (UX/UI)' },
       { label: 'Cliente', value: 'Empresa global de energia' },
@@ -217,17 +217,17 @@ const copy = {
     stats: [
       { value: '200', label: 'concessionários franchisados no âmbito mensal' },
       { value: '60–90 min', label: 'tempo de analista por concessionário, por ciclo' },
-      { value: '8', label: 'capacidades de decisão desenhadas e entregues' },
+      { outcome: true, value: '8', label: 'capacidades de decisão desenhadas e entregues' },
     ],
     showcaseLabel: 'Showcase do protótipo',
-    hookTitle: 'O Ponto de Partida',
+    hookTitle: 'O ponto de partida',
     hook1: 'Todos os meses, 200 concessionários de retalho franchisados submetem dados financeiros ao serviço gerido de Record-to-Report do cliente — balancetes, mapas de contas e documentos de suporte carregados no Microsoft Business Central. Todos os meses, os analistas do cliente processam manualmente cada ficheiro, mapeiam cada código de conta local do concessionário para o Chart of Accounts corporativo do cliente, reconciliam discrepâncias, investigam anomalias, propõem lançamentos contabilísticos e governam o que é lançado — contra um prazo rígido de fecho mensal que não espera por ninguém.',
     hookEmphasis: 'O processo funciona. A economia, não.',
     hook2: 'A 60–90 minutos de tempo de analista por concessionário, por ciclo, a colaboração consome até 300 horas de analista todos os meses. O custo do concessionário 200 é igual ao custo do primeiro. Nada se acumula. Quando a divisão Mobility do cliente — cerca de 10× a escala da colaboração atual — lançou um convite à proposta, a equipa enfrentou um problema estrutural: ganhar esse contrato e entregá-lo manualmente exigiria 10× o número de pessoas. Ganhá-lo numa base de custo não era comercialmente viável.',
     hook3: 'A IntelliForge SR2R é um Decision Twin orientado por ontologia — uma camada de controlo governada, assente sobre o Business Central — que processa submissões, mapeia contas com pontuação de confiança, pontua a prontidão do fecho, prevê risco, estima o custo da inação, gera planos de intervenção, automatiza lançamentos contabilísticos governados, e mantém um registo de auditoria completo e reproduzível. Oito capacidades de decisão. Um sistema. Custo marginal de escala quase zero.',
-    researchTitle: 'Delinear a Investigação',
+    researchTitle: 'Delinear a investigação',
     researchIntro: 'O Discovery decorreu em cinco pistas paralelas ao longo das primeiras três semanas — começando com uma auditoria independente ao sistema sobre o qual a IntelliForge assentaria.',
-    auditTitle: 'Auditoria UX de Referência — O Portal Legado do Business Central',
+    auditTitle: 'Auditoria UX de referência: o portal legado do Business Central',
     auditBody: 'Uma auditoria UX independente ao portal existente do Microsoft Dynamics 365 Business Central, conduzida deliberadamente por alguém sem familiaridade operacional do dia a dia — a falta de familiaridade tratada como um ativo metodológico, já que utilizadores experientes deixam de perceber fricção que se tornou rotina.',
     auditStats: [['26', 'descobertas de usabilidade registadas'], ['13', 'classificadas como severidade crítica'], ['5', 'causas-raiz estruturais identificadas']],
     auditColumns: ['Descoberta', 'Severidade', 'Impacto Operacional'],
@@ -249,7 +249,7 @@ const copy = {
       'O problema de raiz não era o volume de trabalho — era que todo o conhecimento de mapeamento, regras de validação e lógica de escalada vivia na memória dos analistas e em folhas de cálculo. Nada se acumulava em conhecimento institucional.',
       'A descoberta secundária reformulou o enquadramento comercial do produto: o verdadeiro público do Account Partner não era a equipa de entrega — era o comité de decisão de proposta do cliente. O ecrã principal não era a bancada de trabalho do analista; era um Simulation Mode a provar que o modelo conseguia escalar para 2.000 concessionários a custo marginal quase zero.',
     ],
-    personasTitle: 'Definir — Personas e Mapas de Decisão',
+    personasTitle: 'Definir: personas e mapas de decisão',
     personasIntro: 'Três personas orientaram cada decisão de design. Desenhar um ecrã sem perguntar "que persona está à frente disto?" era tratado como uma falha de processo.',
     personaLabel: 'Persona',
     personas: [
@@ -272,7 +272,7 @@ const copy = {
         implication: 'Implicação de design: um navegador ancorado ao lançamento contabilístico, com cada regra governante mostrada inline como citação legível por humanos.',
       },
     ],
-    iaTitle: 'Arquitetura de Informação — O Control Plane de 7 Separadores',
+    iaTitle: 'Arquitetura de informação: o control plane de 7 separadores',
     iaIntro: 'Em vez de um único dashboard monolítico, o control plane foi organizado à volta da matriz persona-decisão — que decisões pertencem a quem, em que fase do ciclo.',
     tabsColumns: ['Separador', 'Persona', 'Decisão Principal Servida'],
     tabs: [
@@ -284,7 +284,7 @@ const copy = {
       { tab: 'Simulation Mode', persona: 'Account Partner', decision: 'Como é o custo a 2.000 concessionários?' },
       { tab: 'Audit & Trace', persona: 'Finance Manager do Cliente', decision: 'De onde veio este lançamento contabilístico?' },
     ],
-    keyDecisionsTitle: 'Decisões-Chave de Funcionalidades — e o Que Rejeitámos',
+    keyDecisionsTitle: 'Decisões-chave de funcionalidades e o que rejeitámos',
     keyDecisionsIntro: 'Cada funcionalidade significativa passou por direções rejeitadas antes de ser fechada — é aí que vive o verdadeiro raciocínio de design.',
     rejectedLabel: 'Rejeitado — ',
     shippedLabel: 'Entregue: ',
@@ -316,9 +316,9 @@ const copy = {
       },
     ],
     archPrincipleLabel: 'Princípio de Arquitetura',
-    archPrincipleTitle: 'Determinístico Primeiro / LLM Depois',
+    archPrincipleTitle: 'Determinístico primeiro / LLM depois',
     archPrincipleBody: 'Cada pontuação, sinalização e decisão é calculada a partir de fórmulas definidas, com inputs inspecionáveis. O LLM só gera o texto dos planos de intervenção e potencia o chat do agente — não pode alterar um número, lançar um movimento contabilístico, nem sobrepor-se a uma regra. Cada output do LLM é rotulado "Plano sugerido — rever antes de agir." O sistema assiste; os humanos governam.',
-    testingTitle: 'Protótipos e Iterações de Design — Três Rondas de Testes',
+    testingTitle: 'Protótipos e iterações de design: três rondas de testes',
     testingRounds: [
       {
         title: 'Ronda 1 — Testes Internos com Analistas',
@@ -344,8 +344,8 @@ const copy = {
     ],
     methodTitle: 'O método por trás',
     method: 'A forma como este caso foi conduzido, com o brief primeiro, os pressupostos sempre visíveis e uma decisão humana em cada checkpoint, é o processo que depois formalizei no plugin Agentic UX Flow.',
-    methodLink: 'Ver o case study do Agentic UX Flow',
-    impactTitle: 'Concluir com Impacto',
+    methodLink: 'Ver o caso Agentic UX Flow',
+    impactTitle: 'Concluir com impacto',
     impactIntro: 'Entregue como um protótipo totalmente validado e pronto para desenvolvimento, ao fim de 14 semanas: um control plane de 7 separadores, 5 motores de decisão, 20 endpoints FastAPI, 195 testes automatizados, e 600 ficheiros de artefactos sintéticos cobrindo 12 concessionários × 12 meses.',
     kpiColumns: ['KPI', 'Referência', 'Resultado / Objetivo'],
     kpiRows: [
@@ -360,7 +360,7 @@ const copy = {
     ],
     quote: 'A pontuação de confiança mudou a velocidade a que a equipa conseguia avançar — casos que ficavam um dia em revisão agora ficam concluídos em minutos.',
     quoteAttrib: '— Head of Delivery do cliente',
-    nextTitle: 'O Que Vem a Seguir',
+    nextTitle: 'O que vem a seguir',
     next: [
       'A Fase 2 substitui o conjunto de dados sintéticos por uma ligação ao vivo ao Business Central e acrescenta armazenamento persistente, autenticação e controlo de acesso baseado em papéis — a arquitetura de testes foi escrita para ser agnóstica à fonte de dados, tornando isto uma mudança de configuração, não uma reescrita.',
       'A Fase 3 traz o onboarding da divisão Mobility: um módulo comercial de partilha de ganhos que transforma o Simulation Mode de ferramenta de demonstração num dashboard ao vivo que acompanha o diferencial de margem real versus projetado.',

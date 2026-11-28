@@ -7,6 +7,7 @@ import { useLanguage, type Lang } from '../i18n/LanguageContext'
 import intelliforgeImg from '../imports/hero.webp'
 import HomeShowcase from '../components/HomeShowcase'
 import HeroShowreel from '../components/HeroShowreel'
+import TitleStop from '../components/TitleStop'
 
 function useFadeIn() {
   const ref = useRef<HTMLDivElement>(null)
@@ -30,8 +31,8 @@ const copy = {
     titleLine1: 'Product systems for',
     titleLine2Pre: '',
     titleLine2Highlight: 'high-stakes',
-    titleLine2Post: ' decisions.',
-    subtitle: 'I design the decision layer of digital products across industries, from utilities to e‑commerce.',
+    titleLine2Post: ' decisions',
+    subtitle: 'I design the decision layer of complex digital products, so the next step is clear.',
     showreelLabel: 'Showreel of product work across industries: an app with an AI assistant, licensing flows, a design system, energy, coaching and real estate products, and a map of my 18 self-assessed competencies.',
     viewWork: 'View work',
     getInTouch: 'Get in touch',
@@ -44,33 +45,33 @@ const copy = {
       { to: '/journey', label: 'Journey', cta: 'See the journey', meta: '11 years, 4 studios', desc: 'From graphic design to leading product strategy. One throughline.' },
       { to: '/about', label: 'About', cta: 'Get to know me', meta: 'Philosophy and curiosity', desc: 'How I think, what I believe about design, and what keeps me curious beyond the screen.' },
     ],
-    contactTitleLine1: "Let's build something",
-    contactTitleLine2: 'thoughtful together.',
-    contactSubtitle: 'Based in Lisbon, open to select global opportunities.',
+    contactTitleLine1: 'Have a hard decision to design?',
+    contactTitleLine2: "Let's talk.",
+    contactSubtitle: 'Based in Lisbon, working with teams anywhere.',
     emailMe: 'Email me directly',
   },
   pt: {
     role: 'Lead UX/UI & Product Designer · Lisboa',
     titleLine1: 'Sistemas de produto para decisões de',
     titleLine2Pre: '',
-    titleLine2Highlight: 'alto risco.',
+    titleLine2Highlight: 'alto risco',
     titleLine2Post: '',
-    subtitle: 'Desenho a camada de decisão de produtos digitais em vários setores, da energia ao e‑commerce.',
+    subtitle: 'Desenho a camada de decisão de produtos digitais complexos, para que o próximo passo seja claro.',
     showreelLabel: 'Showreel de trabalho de produto em vários setores: uma app com assistente AI, fluxos de licenciamento, um design system, produtos de energia, coaching e imobiliário, e um mapa das minhas 18 competências autoavaliadas.',
     viewWork: 'Ver trabalho',
     getInTouch: 'Contactar',
     featuredLabel: 'Em destaque',
     featuredTitle: 'IntelliForge SR2R',
     featuredDesc: 'Uma camada de controlo para uma proposta 10×.',
-    seeCaseStudy: 'Ver case study',
+    seeCaseStudy: 'Ver caso',
     rows: [
-      { to: '/work', label: 'Trabalho', cta: 'Ver o trabalho', meta: '7 case studies', desc: 'Sistemas empresariais onde a interface só é tão boa quanto as decisões por trás dela.' },
+      { to: '/work', label: 'Trabalho', cta: 'Ver o trabalho', meta: '7 casos', desc: 'Sistemas empresariais onde a interface só é tão boa quanto as decisões por trás dela.' },
       { to: '/journey', label: 'Percurso', cta: 'Ver o percurso', meta: '11 anos, 4 estúdios', desc: 'Do design gráfico à liderança de estratégia de produto. Um só fio condutor.' },
       { to: '/about', label: 'Sobre', cta: 'Conhecer-me', meta: 'Filosofia e curiosidade', desc: 'Como penso, no que acredito em design, e o que me mantém curioso para além do ecrã.' },
     ],
-    contactTitleLine1: 'Vamos construir algo',
-    contactTitleLine2: 'cuidado, juntos.',
-    contactSubtitle: 'Vivo em Lisboa, disponível para oportunidades globais selecionadas.',
+    contactTitleLine1: 'Tens uma decisão difícil para desenhar?',
+    contactTitleLine2: 'Vamos falar.',
+    contactSubtitle: 'Em Lisboa, a trabalhar com equipas em qualquer lugar.',
     emailMe: 'Enviar email diretamente',
   },
 }
@@ -89,13 +90,14 @@ export default function Portfolio() {
       <div className="hv1-hero" style={{ position: 'relative', padding: 'clamp(100px,15vw,150px) 20px var(--section-gap)' }}>
 
         {/* geometric accents */}
-        <div className="hero-accent hero-dot-halo" style={{ top: 140, right: '7%', width: 14, height: 14, background: 'var(--color-accent)', borderRadius: '50%', opacity: 0.5 }} />
 
         <div className="hv1-hero-grid">
         <div className="hv1-hero-copy">
           <div className="hero-reveal" style={{ transitionDelay: '0ms', fontSize: 13, fontWeight: 600, letterSpacing: '0.06em', lineHeight: 1.5, textWrap: 'balance', textTransform: 'uppercase', color: '#001A5C', marginBottom: 24 }}>{t.role}</div>
           <h1 className="hero-reveal" style={{ transitionDelay: '60ms', textWrap: 'balance', fontSize: lang === 'pt' ? 'clamp(30px,3.6vw,50px)' : 'clamp(30px,4vw,56px)', lineHeight: 1.06, fontWeight: 900, letterSpacing: '-0.04em', color: 'var(--ink-headline)', margin: '0 0 28px' }}>
-            {t.titleLine1}{' '}{t.titleLine2Pre}<span style={{ whiteSpace: 'nowrap' }}><span className="hero-highlight">{t.titleLine2Highlight}</span></span>{t.titleLine2Post ? <>{' '}<span style={{ whiteSpace: 'nowrap' }}>{t.titleLine2Post.trim()}</span></> : null}
+            {t.titleLine1}{' '}{t.titleLine2Pre}{t.titleLine2Post
+              ? <><span style={{ whiteSpace: 'nowrap' }}><span className="hero-highlight">{t.titleLine2Highlight}</span></span>{' '}<span style={{ whiteSpace: 'nowrap' }}>{t.titleLine2Post.trim()}<TitleStop /></span></>
+              : <span style={{ whiteSpace: 'nowrap' }}><span className="hero-highlight">{t.titleLine2Highlight}</span><TitleStop /></span>}
           </h1>
           <p className="hero-reveal" style={{ transitionDelay: '120ms', fontSize: 'clamp(16px, 2vw, 20px)', lineHeight: 1.6, fontWeight: 400, color: '#5A5F73', maxWidth: 520, margin: '0 0 36px' }}>
             {t.subtitle}

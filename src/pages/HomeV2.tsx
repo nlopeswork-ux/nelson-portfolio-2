@@ -11,7 +11,7 @@ const copy = {
   en: {
     role: 'Lead UX/UI & Product Designer · Lisbon',
     title: 'Product systems for high-stakes decisions.',
-    subtitle: 'I design the decision layer of digital products across industries, from utilities to e‑commerce.',
+    subtitle: 'I design the decision layer of complex digital products, so the next step is clear.',
     viewWork: 'View work', showreelLabel: 'Showreel of product work across industries: app login and AI assistant, delivery console, licensing platforms.',
     getInTouch: 'Get in touch',
     featuredLabel: 'Featured',
@@ -31,15 +31,15 @@ const copy = {
   pt: {
     role: 'Lead UX/UI & Product Designer · Lisboa',
     title: 'Sistemas de produto para decisões de alto risco.',
-    subtitle: 'Desenho a camada de decisão de produtos digitais em vários setores, da energia ao e‑commerce.',
+    subtitle: 'Desenho a camada de decisão de produtos digitais complexos, para que o próximo passo seja claro.',
     viewWork: 'Ver trabalho', showreelLabel: 'Showreel de trabalho de produto em vários setores: login e assistente AI de uma app, consola de operações, plataformas de licenciamento.',
     getInTouch: 'Contactar',
     featuredLabel: 'Em destaque',
     featuredTitle: 'IntelliForge SR2R',
     featuredDesc: 'Uma camada de controlo para uma proposta 10×.',
-    seeCaseStudy: 'Ver case study',
+    seeCaseStudy: 'Ver caso',
     index: [
-      { to: '/work', label: 'Trabalho', cta: 'Ver o trabalho', meta: '7 case studies', desc: 'Sistemas empresariais onde a interface só é tão boa quanto as decisões por trás dela.' },
+      { to: '/work', label: 'Trabalho', cta: 'Ver o trabalho', meta: '7 casos', desc: 'Sistemas empresariais onde a interface só é tão boa quanto as decisões por trás dela.' },
       { to: '/journey', label: 'Percurso', cta: 'Ver o percurso', meta: '11 anos, 4 estúdios', desc: 'Do design gráfico à liderança de estratégia de produto. Um só fio condutor.' },
       { to: '/about', label: 'Sobre', cta: 'Conhecer-me', meta: 'Filosofia e curiosidade', desc: 'Como penso, no que acredito em design, e o que me mantém curioso para além do ecrã.' },
     ],
@@ -60,7 +60,6 @@ export default function HomeV2() {
 
       {/* HERO: asymmetric, left-aligned display type */}
       <section className="hv2-hero">
-        <div className="hero-accent hero-dot-halo" style={{ top: 140, right: '7%', width: 14, height: 14, background: 'var(--color-accent)', borderRadius: '50%', opacity: 0.5 }} />
         <div className="hv2-hero-grid">
           <div className="hv2-hero-copy">
             <div className="hero-reveal hv2-eyebrow" style={{ transitionDelay: '0ms' }}>{t.role}</div>

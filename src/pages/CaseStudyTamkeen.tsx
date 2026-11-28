@@ -8,7 +8,7 @@ const H2 = { fontSize: 'clamp(20px,3vw,26px)' as const, fontWeight: 800, letterS
 const copy = {
   en: {
     title: 'National Workforce Digital Platform',
-    description: 'Designing a national workforce-development ecosystem — from a manual, email-and-in-person process to a unified digital platform for citizens, businesses and government, across four years of continuous evolution.',
+    description: 'Designing a national workforce-development ecosystem: from a manual, email-and-in-person process to a unified digital platform for citizens, businesses and government, across four years of continuous evolution.',
     meta: [
       { label: 'Role', value: 'UX/UI Designer (2023, on kickoff) → Senior UX/UI Designer & Design Lead (2024–present)', short: 'UX/UI Designer → Design Lead' },
       { label: 'Client', value: 'National workforce-development fund (Government / Employment & Economic Development)', short: 'National workforce-development fund' },
@@ -18,7 +18,7 @@ const copy = {
     stats: [
       { value: '5', label: 'external user roles served' },
       { value: '15', label: 'internal user roles' },
-      { value: '4', label: 'annual delivery phases' },
+      { outcome: true, value: '4', label: 'annual delivery phases' },
     ],
     contextLabel: 'Context',
     context1: 'The Fund is a national labour fund, funding skills, employment and enterprise-growth programmes for eligible individuals and private-sector companies. Before 2023, none of that ran through a portal — applications, documents, approvals, payment claims and status updates were handled entirely through email correspondence and in-person visits. There was no self-service channel and no shared case record between an applicant and the Fund.',
@@ -65,7 +65,7 @@ const copy = {
     workshop2: 'Rather than redesigning the experience immediately, the objective was to build shared understanding, align priorities across teams, and identify improvements capable of delivering measurable value in the shortest time.',
     processLabel: 'Process',
     processBody: 'Each session ran the same six-step method: check in on the flow to analyse → walk through it as a group → identify pain points individually → group them into categories → vote (6 votes per participant) → convert the top-voted pain points into action points.',
-    quickWinsTitle: 'Quick Wins Identified — nine action points prioritised for early delivery',
+    quickWinsTitle: 'Quick wins identified: nine action points prioritised for early delivery',
     quickWins: [
       "Showing an individual's own programmes before enterprise ones",
       'A first-login guided tutorial and visual timeline for payments/IBAN',
@@ -92,7 +92,7 @@ const copy = {
       ['Design one ecosystem', 'every persona has a distinct workflow, but the product should feel like a single coherent platform.'],
     ],
     solutionLabel: 'Solution',
-    solutionTitle: 'Product Strategy — Four Annual Phases',
+    solutionTitle: 'Product strategy: four annual phases',
     solutionIntro: 'The platform evolved through four strategic phases, each a separately scoped annual project.',
     phases: [
       { year: '2023', label: 'Foundation', body: 'Replace manual processes with a unified digital platform. Delivered the full External Platform (Individual, Enterprise, Vendor, Training Provider, Bank), eligibility assessment, funding applications, internal assessment and approval workflows, payment requests, reimbursements, IBAN management, and the Internal Operations Platform.' },
@@ -100,7 +100,7 @@ const copy = {
       { year: '2025', label: 'Omnichannel Experience', body: 'Increase engagement across channels, including mobile.' },
       { year: '2026', label: 'Intelligence & Personalisation (current)', body: 'Personalised onboarding, dynamic profile completion, an AI operational agent, AI-assisted monitoring and compliance intelligence, and executive business-intelligence dashboards.' },
     ],
-    iaTitle: 'Information Architecture — External Platform (7 Sections)',
+    iaTitle: 'Information architecture: external platform (7 sections)',
     iaColumns: ['Section', 'What it contains'],
     iaSections: [
       { section: '0. Access', contents: 'Registration, Login, Forgot password, Account recovery (manual, Face ID, e-Key)' },
@@ -112,26 +112,26 @@ const copy = {
       { section: '6. Add CR / License', contents: 'Associate Profile' },
       { section: '7. Notifications', contents: 'Platform-wide notification center' },
     ],
-    personasTitle: 'External Personas & Internal Roles',
+    personasTitle: 'External personas & internal roles',
     personaGroups: [
       { label: 'External · 5 personas', title: 'Individual, Enterprise, Vendor, Training Provider, Bank', body: 'Bank: a banking partner mapping its own financial-credit customers against applications where the Fund acts as sponsor.' },
       { label: 'Internal · 15 roles, 5 functional groups', title: 'Assessment, Customer Service, Disbursement, Monitoring, Data Monitoring', body: 'Assessment (Relationship Manager, Assessor, Approver), Customer Service (Customer Service Agent), Disbursement (Disbursement Agent ×5), Monitoring (Monitoring Agent ×3), Data Monitoring (Data Monitoring Agent ×3).' },
     ],
-    flowsTitle: 'User Flows',
+    flowsTitle: 'User flows',
     userFlows: [
       { steps: ['Eligibility', 'Application', 'Internal Review', 'Approval', 'Reimbursement', 'Monitoring'], note: 'The core end-to-end journey, now living as one Application Detail (360) both applicant and reviewer share.' },
       { steps: ['Claim a Payment', 'Pay to a Vendor', 'Delivery Confirmation'], note: 'Three connected flows because money moves through three actors, closing the loop before funds move.' },
       { steps: ['Vendor Purchase', 'Invoice Submission', 'Payment Request'], note: 'Gives Vendor persona users a direct channel into the process.' },
       { steps: ['Job Centre', 'Candidate Referral', 'Enterprise Placement'], note: 'Connects candidate referrals to Fund-funded roles.' },
     ],
-    dsTitle: 'Design System as Infrastructure',
+    dsTitle: 'Design system as infrastructure',
     dsBody: 'From year one, the design team built and maintained a component library in Figma — initially for internal consistency, later extended to OutSystems-ready components that developers could implement directly. By Phase 2, the component library covered 90+ components across light and dark themes, with Arabic RTL variants for every pattern introduced in Phase 3.',
     transitionLabel: 'Design Lead Transition — 2024',
     transitionBox: [
       'Taking the Design Lead role in 2024 meant moving from delivery to governance: running weekly design reviews, establishing a decision log for every significant UX decision (rationale, alternatives considered, who approved), and mentoring a junior designer joining the engagement mid-programme.',
       'The most significant structural change: implementing a shared definition of "design done" — a checklist covering accessibility, RTL, dark mode, error states, and empty states — that every screen had to pass before entering development. It added two days to design cycles and eliminated an entire category of late-stage development rework.',
     ],
-    ecosystemTitle: "Final Solution — Today's Ecosystem",
+    ecosystemTitle: "Final solution: today's ecosystem",
     ecosystem: [
       'Individual Portal', 'Enterprise Portal', 'Training Provider Portal',
       'Vendor Portal', 'Banking Portal', 'Job Centre Portal',
@@ -168,7 +168,7 @@ const copy = {
   },
   pt: {
     title: 'Plataforma Digital Nacional de Força de Trabalho',
-    description: 'Desenho de um ecossistema nacional de desenvolvimento da força de trabalho — de um processo manual, por email e presencial, a uma plataforma digital unificada para cidadãos, empresas e governo, ao longo de quatro anos de evolução contínua.',
+    description: 'Desenho de um ecossistema nacional de desenvolvimento da força de trabalho: de um processo manual, por email e presencial, a uma plataforma digital unificada para cidadãos, empresas e governo, ao longo de quatro anos de evolução contínua.',
     meta: [
       { label: 'Função', value: 'UX/UI Designer (2023, no arranque) → Senior UX/UI Designer & Design Lead (2024–presente)', short: 'UX/UI Designer → Design Lead' },
       { label: 'Cliente', value: 'Fundo nacional de desenvolvimento da força de trabalho (Setor Público / Emprego e Desenvolvimento Económico)', short: 'Fundo nacional de desenvolvimento' },
@@ -178,7 +178,7 @@ const copy = {
     stats: [
       { value: '5', label: 'papéis de utilizador externos servidos' },
       { value: '15', label: 'papéis de utilizador internos' },
-      { value: '4', label: 'fases anuais de entrega' },
+      { outcome: true, value: '4', label: 'fases anuais de entrega' },
     ],
     contextLabel: 'Contexto',
     context1: 'O Fundo é um fundo laboral nacional, que financia programas de competências, emprego e crescimento empresarial para indivíduos e empresas privadas elegíveis. Antes de 2023, nada disso passava por um portal — candidaturas, documentos, aprovações, pedidos de pagamento e atualizações de estado eram tratados inteiramente por correspondência de email e visitas presenciais. Não existia canal de self-service nem um registo de caso partilhado entre um candidato e o Fundo.',
@@ -225,7 +225,7 @@ const copy = {
     workshop2: 'Em vez de redesenhar a experiência de imediato, o objetivo era construir entendimento partilhado, alinhar prioridades entre equipas, e identificar melhorias capazes de entregar valor mensurável no menor tempo possível.',
     processLabel: 'Processo',
     processBody: 'Cada sessão seguiu o mesmo método em seis passos: enquadrar o fluxo a analisar → percorrê-lo em grupo → identificar pontos de dor individualmente → agrupá-los em categorias → votar (6 votos por participante) → converter os pontos de dor mais votados em pontos de ação.',
-    quickWinsTitle: 'Quick Wins Identificados — nove pontos de ação priorizados para entrega antecipada',
+    quickWinsTitle: 'Quick wins identificados: nove pontos de ação priorizados para entrega antecipada',
     quickWins: [
       'Mostrar os programas do próprio individual antes dos de empresa',
       'Tutorial guiado no primeiro login e linha temporal visual para pagamentos/IBAN',
@@ -252,7 +252,7 @@ const copy = {
       ['Desenhar um só ecossistema', 'cada persona tem um workflow distinto, mas o produto deve parecer uma única plataforma coerente.'],
     ],
     solutionLabel: 'Solução',
-    solutionTitle: 'Estratégia de Produto — Quatro Fases Anuais',
+    solutionTitle: 'Estratégia de produto: quatro fases anuais',
     solutionIntro: 'A plataforma evoluiu através de quatro fases estratégicas, cada uma um projeto anual delimitado em separado.',
     phases: [
       { year: '2023', label: 'Fundação', body: 'Substituir processos manuais por uma plataforma digital unificada. Entregue a Plataforma Externa completa (Individual, Empresa, Fornecedor, Entidade Formadora, Banco), avaliação de elegibilidade, candidaturas de financiamento, workflows internos de avaliação e aprovação, pedidos de pagamento, reembolsos, gestão de IBAN, e a Plataforma de Operações Internas.' },
@@ -260,7 +260,7 @@ const copy = {
       { year: '2025', label: 'Experiência Omnichannel', body: 'Aumentar o envolvimento em vários canais, incluindo o mobile.' },
       { year: '2026', label: 'Inteligência e Personalização (atual)', body: 'Onboarding personalizado, preenchimento dinâmico de perfil, um agente operacional de IA, monitorização e inteligência de conformidade assistidas por IA, e dashboards executivos de business intelligence.' },
     ],
-    iaTitle: 'Arquitetura de Informação — Plataforma Externa (7 Secções)',
+    iaTitle: 'Arquitetura de informação: plataforma externa (7 secções)',
     iaColumns: ['Secção', 'O que contém'],
     iaSections: [
       { section: '0. Acesso', contents: 'Registo, Login, Esqueci-me da password, Recuperação de conta (manual, Face ID, e-Key)' },
@@ -272,26 +272,26 @@ const copy = {
       { section: '6. Adicionar CR / Licença', contents: 'Associar Perfil' },
       { section: '7. Notificações', contents: 'Centro de notificações de toda a plataforma' },
     ],
-    personasTitle: 'Personas Externas e Papéis Internos',
+    personasTitle: 'Personas externas e papéis internos',
     personaGroups: [
       { label: 'Externo · 5 personas', title: 'Individual, Empresa, Fornecedor, Entidade Formadora, Banco', body: 'Banco: um parceiro bancário que cruza os seus próprios clientes de crédito financeiro com candidaturas onde o Fundo atua como patrocinador.' },
       { label: 'Interno · 15 papéis, 5 grupos funcionais', title: 'Assessment, Customer Service, Disbursement, Monitoring, Data Monitoring', body: 'Assessment (Relationship Manager, Assessor, Approver), Customer Service (Customer Service Agent), Disbursement (Disbursement Agent ×5), Monitoring (Monitoring Agent ×3), Data Monitoring (Data Monitoring Agent ×3).' },
     ],
-    flowsTitle: 'Fluxos de Utilizador',
+    flowsTitle: 'Fluxos de utilizador',
     userFlows: [
       { steps: ['Elegibilidade', 'Candidatura', 'Revisão Interna', 'Aprovação', 'Reembolso', 'Monitorização'], note: 'A jornada central de ponta a ponta, hoje um único Application Detail (360) partilhado por candidato e revisor.' },
       { steps: ['Reclamar um Pagamento', 'Pagar a um Fornecedor', 'Confirmação de Entrega'], note: 'Três fluxos ligados porque o dinheiro passa por três atores, fechando o ciclo antes de os fundos se moverem.' },
       { steps: ['Compra do Fornecedor', 'Submissão de Fatura', 'Pedido de Pagamento'], note: 'Dá aos utilizadores da persona Fornecedor um canal direto para o processo.' },
       { steps: ['Job Centre', 'Referência de Candidato', 'Colocação em Empresa'], note: 'Liga referências de candidatos a funções financiadas pelo Fundo.' },
     ],
-    dsTitle: 'Design System como Infraestrutura',
+    dsTitle: 'Design system como infraestrutura',
     dsBody: 'Desde o primeiro ano, a equipa de design construiu e manteve uma biblioteca de componentes em Figma — inicialmente por consistência interna, mais tarde alargada a componentes prontos para OutSystems que os developers podiam implementar diretamente. Na Fase 2, a biblioteca de componentes cobria mais de 90 componentes nos temas claro e escuro, com variantes Árabe RTL para cada padrão introduzido na Fase 3.',
     transitionLabel: 'Transição para Design Lead — 2024',
     transitionBox: [
       'Assumir o papel de Design Lead em 2024 significou passar de entrega para governança: realizar revisões de design semanais, estabelecer um registo de decisões para cada decisão UX significativa (justificação, alternativas consideradas, quem aprovou), e mentorizar uma designer júnior que se juntou à colaboração a meio do programa.',
       'A mudança estrutural mais significativa: implementar uma definição partilhada de "design concluído" — uma checklist cobrindo acessibilidade, RTL, modo escuro, estados de erro e estados vazios — que cada ecrã tinha de cumprir antes de entrar em desenvolvimento. Acrescentou dois dias aos ciclos de design e eliminou uma categoria inteira de retrabalho tardio em desenvolvimento.',
     ],
-    ecosystemTitle: 'Solução Final — O Ecossistema de Hoje',
+    ecosystemTitle: 'Solução final: o ecossistema de hoje',
     ecosystem: [
       'Portal Individual', 'Portal Empresa', 'Portal Entidade Formadora',
       'Portal Fornecedor', 'Portal Bancário', 'Portal Job Centre',
@@ -468,8 +468,8 @@ export default function CaseStudyTamkeen() {
         </div>
 
         <div style={{ textAlign: 'center', padding: '24px 0' }}>
-          <div style={{ fontFamily: "Georgia,'Times New Roman',serif", fontSize: 44, lineHeight: 1, color: 'var(--color-index)', opacity: 0.5, marginBottom: 8 }}>"</div>
-          <p style={{ fontFamily: "Georgia,'Times New Roman',serif", fontStyle: 'italic', fontSize: 24, lineHeight: 1.45, color: '#2A2F3A', margin: 0 }}>{t.pullQuote}</p>
+          <div aria-hidden="true" style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 56, lineHeight: 1, color: 'var(--color-primary)', marginBottom: 4 }}>{'\u201C'}</div>
+          <p style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 'clamp(20px,2.4vw,26px)', lineHeight: 1.4, letterSpacing: '-0.015em', color: 'var(--ink-headline)', margin: 0 }}>{t.pullQuote}</p>
         </div>
       </div>
 

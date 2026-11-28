@@ -3,31 +3,32 @@ import Nav from '../components/Nav'
 import Footer from '../components/Footer'
 import { useLanguage } from '../i18n/LanguageContext'
 import CaseEndBlock from '../components/CaseEndBlock'
+import TitleStop from '../components/TitleStop'
 
 const copy = {
   en: {
-    eyebrow: 'Say hi',
-    title: "Let's make something people actually enjoy using.",
-    subtitle: 'No forms, no gatekeeping — just pick your favourite way to reach me.',
+    eyebrow: 'Contact',
+    title: 'Tell me which decision you need to get right',
+    subtitle: 'No forms. Pick the channel that suits you.',
     emailLabel: 'Email',
     emailNote: 'Best for project briefs and questions.',
     emailCta: 'Send an email',
     linkedinCta: 'Open LinkedIn',
     linkedinLabel: 'LinkedIn',
     linkedinNote: 'Best for networking and introductions.',
-    footerNote: "Based in Lisbon, happy to work with anyone, anywhere.",
+    footerNote: 'Based in Lisbon, working with teams anywhere.',
   },
   pt: {
-    eyebrow: 'Diz olá',
-    title: 'Vamos criar algo que as pessoas gostem mesmo de usar.',
-    subtitle: 'Sem formulários, sem barreiras — escolhe a forma que preferires para falares comigo.',
+    eyebrow: 'Contacto',
+    title: 'Conta-me que decisão precisas de acertar',
+    subtitle: 'Sem formulários. Escolhe o canal que te der mais jeito.',
     emailLabel: 'Email',
     emailNote: 'Ideal para briefings de projeto e perguntas.',
     emailCta: 'Enviar email',
     linkedinCta: 'Abrir LinkedIn',
     linkedinLabel: 'LinkedIn',
     linkedinNote: 'Ideal para networking e apresentações.',
-    footerNote: 'Vivo em Lisboa, disponível para trabalhar com qualquer pessoa, em qualquer lugar.',
+    footerNote: 'Em Lisboa, a trabalhar com equipas em qualquer lugar.',
   },
 }
 
@@ -58,7 +59,7 @@ export default function Contact() {
         <div style={{ textAlign: 'center', maxWidth: 640, margin: '0 auto 64px' }}>
           <div style={{ fontSize: 14, fontWeight: 600, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#001A5C', marginBottom: 20 }}>{t.eyebrow}</div>
           <h1 style={{ fontSize: 'clamp(34px,5vw,54px)', lineHeight: 1.1, fontWeight: 800, letterSpacing: '-0.02em', color: 'var(--ink-headline)', margin: '0 0 20px' }}>
-            {t.title}
+            {t.title}<TitleStop />
           </h1>
           <p style={{ fontSize: 18, lineHeight: 1.6, color: '#5A5F73', margin: 0 }}>{t.subtitle}</p>
         </div>

@@ -6,19 +6,19 @@ import { randomCases } from './relatedCases'
 
 const copy = {
   en: {
-    ctaTitle: "Let's build something thoughtful together.",
-    ctaSub: 'Based in Lisbon, open to select global opportunities.',
+    ctaTitle: "Have a hard decision to design? Let's talk.",
+    ctaSub: 'Based in Lisbon, working with teams anywhere.',
     ctaButton: 'Get in touch',
     workTitle: "While you're here",
     workSub: 'Two case studies worth a look.',
     allWork: 'See all work',
   },
   pt: {
-    ctaTitle: 'Vamos construir algo cuidado, juntos.',
-    ctaSub: 'Vivo em Lisboa, disponível para oportunidades globais selecionadas.',
+    ctaTitle: 'Tens uma decisão difícil para desenhar? Vamos falar.',
+    ctaSub: 'Em Lisboa, a trabalhar com equipas em qualquer lugar.',
     ctaButton: 'Contactar',
     workTitle: 'Já que estás aqui',
-    workSub: 'Dois cases que vale a pena ver.',
+    workSub: 'Dois casos que vale a pena ver.',
     allWork: 'Ver todo o trabalho',
   },
 }

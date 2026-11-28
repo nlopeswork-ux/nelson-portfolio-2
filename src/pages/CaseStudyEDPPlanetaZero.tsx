@@ -21,7 +21,7 @@ const copy = {
       { label: 'Team', value: 'Account, Copywriter, Motion Designer, UX/UI Designer and Lead UX/UI Designer', short: 'Account · Copywriter · Motion Designer +2' },
     ],
     appLabel: 'App',
-    appFeaturesTitle: 'Features — App',
+    appFeaturesTitle: 'Features: app',
     appFeatures: [
       'User level (Explorador (Explorer), Entusiasta (Enthusiast), among 4 levels) with a progress ring, accumulated Zs and what is left for the next level',
       'Four tabs: Início (Home), O seu nível (Your level), Ganhar Zs (Earn Zs) and Vantagens Zs (Zs perks)',
@@ -31,7 +31,7 @@ const copy = {
       'Contract management within the same app, plus donations to institutions and a user ranking',
     ],
     websiteLabel: 'Website',
-    websiteFeaturesTitle: 'Features — Website',
+    websiteFeaturesTitle: 'Features: website',
     websiteFeatures: [
       'Own navigation under the EDP global bar: O Planeta (The Planet), Missão (Mission), Explorar (Explore), O Movimento (The Movement)',
       'Landing page with video, "Quer fazer a sua parte?" (Want to do your part?) and latest news',
@@ -54,7 +54,7 @@ const copy = {
       { label: 'Equipa', value: 'Account, Copywriter, Motion Designer, UX/UI Designer e Lead UX/UI Designer', short: 'Account · Copywriter · Motion Designer +2' },
     ],
     appLabel: 'App',
-    appFeaturesTitle: 'Funcionalidades — App',
+    appFeaturesTitle: 'Funcionalidades: app',
     appFeatures: [
       'Nível do utilizador (Explorador, Entusiasta, entre 4 níveis) com anel de progresso, Zs acumulados e quanto falta para o nível seguinte',
       'Quatro separadores: Início, O seu nível, Ganhar Zs e Vantagens Zs',
@@ -64,7 +64,7 @@ const copy = {
       'Gestão do contrato na mesma app, doações a instituições e ranking de utilizadores',
     ],
     websiteLabel: 'Website',
-    websiteFeaturesTitle: 'Funcionalidades — Website',
+    websiteFeaturesTitle: 'Funcionalidades: website',
     websiteFeatures: [
       'Navegação própria sob a barra global EDP: O Planeta, Missão, Explorar, O Movimento',
       'Landing page com vídeo, "Quer fazer a sua parte?" e últimas novidades',

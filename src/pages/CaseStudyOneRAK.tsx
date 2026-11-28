@@ -46,7 +46,7 @@ function DataTable({ columns, rows }: { columns: string[]; rows: string[][] }) {
 const copy = {
   en: {
     title: 'OneRAK Portal Revamp',
-    description: 'Turning three disconnected, low-trust government portals — the Customer Portal, the Agent Portal, and the Secondary Government Portal — into one unified, evidence-based OneRAK experience for investors, agents, and government stakeholders.',
+    description: 'Turning three disconnected, low-trust government portals (the Customer Portal, the Agent Portal and the Secondary Government Portal) into one unified, evidence-based OneRAK experience for investors, agents, and government stakeholders.',
     meta: [
       { label: 'Role', value: 'UX/UI Designer & Service Design — Discover through Handover', short: 'UX/UI Designer & Service Design' },
       { label: 'Client', value: 'Government economic zone authority' },
@@ -57,17 +57,17 @@ const copy = {
     ],
     stats: [
       { value: '18/18', label: 'core services live on OneRAK' },
-      { value: '97.8%', label: 'task success rate at launch (from 63.3%)' },
+      { outcome: true, value: '97.8%', label: 'task success rate at launch (from 63.3%)' },
       { value: '82%', label: 'reduction in support calls' },
     ],
-    hookTitle: 'The Hook',
+    hookTitle: 'The hook',
     hook: [
       'The regional government wants to be one of the top 10 destinations in the world for ease of doing business — a "single window" where 100% of business inquiries are handled through one coordinated, digital front door. At the start of this engagement, that front door was three separate doors.',
       'Investors and agents navigated the Customer Portal, a separate Agent Portal, and the Secondary Government Portal — three products, three technology stacks (Salesforce Communities Cloud, Salesforce Communities Cloud + Visual Force, and SAP BTP + BLS.NET), and three inconsistent experiences layered onto highly customised, hard-to-change architecture. The secondary portal ran on an MVC architecture that caused response delays, and customers and agents both complained about the design, the terminology, and the amount of manual back-and-forth required to get a licence.',
       'When the engagement team put real users in front of the current portals, the numbers made the business case on their own: across 60 tasks attempted in usability testing, only 63.3% were completed successfully. Not because the interface was ugly — testers repeatedly called it "clean" and "fast." It failed because users could not tell what state they were in, what a label meant, or what to do when something went wrong.',
       'Thirteen months later, OneRAK is live: one unified experience spanning all 18 core services across the three portals, built on a shared Design Language System, and validated end-to-end with the same investors and agents who struggled with the original portals. Task success on the redesigned services now sits at 97.8%, average completion time on the flagship Instant Licence journey has dropped from 32 minutes to 11, and agent calls into internal IT for status chasing are down 82%.',
     ],
-    researchTitle: 'Outlining the Research',
+    researchTitle: 'Outlining the research',
     researchIntro: 'Before redesigning a single screen, the team needed a factual account of where the current portals actually break — not assumptions about what "modern government UX" should look like. The Discover phase ran five parallel tracks.',
     track1Title: 'Document & Stakeholder Review',
     track1Body: "The team reviewed 50+ existing documents (RFP, process maps, prior audits) and ran 45+ stakeholder interview sessions across the authority's divisions, alongside 3 design vision sessions, 3 full portal walkthroughs, and 4 dedicated agent focus interviews — building a shared, factual picture of business goals, technical constraints, and internal pain points before any design work started.",
@@ -100,7 +100,7 @@ const copy = {
     quote2Attr: '— field agent, usability interview',
     track5Title: 'Competitive & Global Benchmarking',
     track5Intro: 'A structured scan of UX, UI and technology trends across two local UAE platforms and five international ones, separating best-in-class patterns from features that just looked impressive. Every finding was tied to a "why it matters" note, so it fed requirements, not just inspiration.',
-    trendTitle: 'Trend Scan',
+    trendTitle: 'Trend scan',
     trendColumns: ['Theme', 'Reference pattern', 'Why it matters for OneRAK'],
     trendRows: [
       ['Mobile-first design', 'TAMM (UAE): full licence application on mobile, with auto-save and progress', 'Investors apply while travelling or multitasking'],
@@ -109,13 +109,13 @@ const copy = {
       ['AI guidance', 'GoBusiness (SG), GOV.UK Chat: AI suggests the right licence or next step', 'Replaces jargon like "Open branch" with outcome-based language'],
       ['Shared design systems', 'GOV.UK Design System: one component library across every service', 'Precedent for one shared DLS instead of three house styles'],
     ],
-    localTitle: 'Local Benchmark — UAE',
+    localTitle: 'Local benchmark: UAE',
     localItems: [
       ['TAMM 3.0', 'mobile-first, minimal clicks, an AI assistant that suggests next actions, and live status on every request.'],
       ['UAE Pass', 'passport OCR that auto-fills identity fields, and one reusable verified identity across services.'],
       ['U-Ask', 'a generative-AI chatbot answering plain-language queries in Arabic, English and Portuguese.'],
     ],
-    worldTitle: 'World Benchmark',
+    worldTitle: 'World benchmark',
     worldColumns: ['Market', 'Platform', 'Exportable pattern'],
     worldRows: [
       ['Singapore', 'GoBusiness', 'Single window for 120+ e-services; AI e-Adviser recommends licences'],
@@ -127,7 +127,7 @@ const copy = {
       ['New Zealand', 'RealMe', 'One secure login across public and private services'],
     ],
     track5Closing: 'Three patterns recurred everywhere — one reusable digital identity, real-time status, and one shared design system — and became non-negotiable requirements for OneRAK, shaping the Design Language System decision below.',
-    personasTitle: 'Showcasing the Design Process',
+    personasTitle: 'Showcasing the design process',
     personasIntro: 'Personas Before Pixels — the research made clear that "the user" was actually at least two structurally different populations, and each needed its own persona model rather than a single generic investor archetype.',
     personas: [
       {
@@ -143,9 +143,9 @@ const copy = {
         note: "Because Strategic and Growth partners manage end-clients on their behalf, the persona model also had to account for sub-users — the agent's own clients, who receive limited portal access through the agent rather than a direct authority relationship." as string | null,
       },
     ],
-    journeysTitle: 'Journeys — Current State Before Target State',
+    journeysTitle: 'Journeys: current state before target state',
     journeysBody: 'Rather than jumping straight to a target-state journey, the team first mapped current-state journeys across the two portals against the high-level requirements each service needed to satisfy. This produced a shared inventory of where each of the 18 in-scope services broke down — licensing and registration, visa processing, renewals, and amendments — with every pain point tied to a specific step of a specific journey, so Design and Build inherited a prioritised, evidence-linked backlog rather than a generic wish list.',
-    dlsTitle: 'One Design Language System, Not Three House Styles',
+    dlsTitle: 'One design language system, not three house styles',
     dlsBody: 'The most consequential structural decision to come out of Discover was architectural, not visual: the two portals would share one Design Language System rather than each maintaining its own component library. The OneRAK DLS defines design principles, WCAG 2.1 and regional accessibility standards, layout fundamentals, and a production interaction-pattern library — built and maintained in Figma for design tokens and components, mirrored in Storybook so engineering builds and tests against the same source of truth.',
     dlsPoints: [
       ['Why it matters', 'Focus states, inline validation, and tab-reachable help text became DLS-level requirements instead of a per-screen fix.'],
@@ -158,7 +158,7 @@ const copy = {
       'The research kept surfacing the same root cause in different clothing: three teams solving the same accessibility and clarity problems independently, on incompatible backends, with no shared source of truth for what "good" looked like.',
       "That reframed the brief. The deliverable wasn't three redesigned portals — it was one Design Language System that made every future screen, on any of the three platforms, compliant and consistent by construction. Fixing 18 services was the proof; the DLS is what scales past them.",
     ],
-    dsFirstTitle: 'Design System First',
+    dsFirstTitle: 'Design system first',
     dsFirst: [
       'Rather than designing screens directly, the team began by building the OneRAK Design Language System — a Storybook-documented component library covering tokens, atoms, molecules, and organisms — before a single product screen was committed. This decision, made in week three of the engagement, proved commercially critical: it allowed parallel workstreams across three developer teams without visual drift, and reduced design QA cycles by an estimated 40%.',
       'The DLS shipped with 140 components across 4 theme contexts (investor, agent, government internal, mobile), full accessibility annotations, and a governance model covering how new components are proposed, reviewed, and promoted to production.',
@@ -168,7 +168,7 @@ const copy = {
       "The most contested design decision was the unified account model — one login, one profile, multiple roles. The technical team initially pushed for separate authenticated experiences per portal. We held the position: a single account with role-switching is the only architecture that reflects how real investors actually operate. An agent managing 12 clients doesn't want 12 logins.",
       'User testing at week 8 with 14 representative users confirmed the hypothesis: task completion on the unified model outperformed the separate-portal baseline by 34 percentage points on the first attempt.',
     ],
-    rejectedTitle: 'Key Decisions — What We Rejected',
+    rejectedTitle: 'Key decisions: what we rejected',
     rejectedIntro: 'Every structural decision went through at least one rejected direction. Documenting those is where the actual reasoning lives.',
     rejectedLabel: 'Rejected — ',
     chosenLabel: 'Chosen instead: ',
@@ -190,7 +190,7 @@ const copy = {
         chosen: 'A transparent, journal-style status stepper with real-time push notifications at every decision point.',
       },
     ],
-    galleryTitle: 'The Redesigned Experience',
+    galleryTitle: 'The redesigned experience',
     galleryIntro: 'Five screens from the live OneRAK prototype, each tied directly to a specific finding from Discover — not a generic redesign, but a documented fix for a documented problem.',
     prototypeScreens: [
       { title: 'Status stepper — application activity', caption: 'Journal-style status tracker with real-time push notification states. Directly addresses the #1 agent pain point: "you submit, but there\'s no confirmation — we don\'t know what happens next."' },
@@ -211,7 +211,7 @@ const copy = {
   },
   pt: {
     title: 'OneRAK Portal Revamp',
-    description: 'Transformar três portais governamentais desligados e de baixa confiança — o Portal de Clientes, o Portal de Agentes e o Portal Governamental Secundário — numa única experiência OneRAK unificada e baseada em evidência, para investidores, agentes e stakeholders governamentais.',
+    description: 'Transformar três portais governamentais desligados e de baixa confiança (o Portal de Clientes, o Portal de Agentes e o Portal Governamental Secundário) numa única experiência OneRAK unificada e baseada em evidência, para investidores, agentes e stakeholders governamentais.',
     meta: [
       { label: 'Função', value: 'UX/UI Designer & Service Design — de Discover a Handover', short: 'UX/UI Designer & Service Design' },
       { label: 'Cliente', value: 'Autoridade de zona económica governamental' },
@@ -222,17 +222,17 @@ const copy = {
     ],
     stats: [
       { value: '18/18', label: 'serviços principais em produção no OneRAK' },
-      { value: '97,8%', label: 'taxa de sucesso nas tarefas no lançamento (de 63,3%)' },
+      { outcome: true, value: '97,8%', label: 'taxa de sucesso nas tarefas no lançamento (de 63,3%)' },
       { value: '82%', label: 'redução em chamadas de suporte' },
     ],
-    hookTitle: 'O Ponto de Partida',
+    hookTitle: 'O ponto de partida',
     hook: [
       'O governo regional quer ser um dos 10 melhores destinos do mundo para facilidade de fazer negócio — uma "janela única" onde 100% dos pedidos de negócio são tratados através de uma única porta digital coordenada. No início desta colaboração, essa porta eram, na verdade, três portas separadas.',
       'Investidores e agentes navegavam entre o Portal de Clientes, um Portal de Agentes separado, e o Portal Governamental Secundário — três produtos, três stacks tecnológicas (Salesforce Communities Cloud, Salesforce Communities Cloud + Visual Force, e SAP BTP + BLS.NET), e três experiências inconsistentes sobrepostas a uma arquitetura altamente personalizada e difícil de alterar. O portal secundário corria sobre uma arquitetura MVC que causava atrasos de resposta, e tanto clientes como agentes se queixavam do design, da terminologia e da quantidade de idas e vindas manuais necessárias para obter uma licença.',
       'Quando a equipa colocou utilizadores reais perante os portais atuais, os números por si só justificaram o projeto: em 60 tarefas tentadas em testes de usabilidade, apenas 63,3% foram concluídas com sucesso. Não porque a interface fosse feia — os testadores chamavam-lhe repetidamente "limpa" e "rápida". Falhava porque os utilizadores não conseguiam perceber em que estado estavam, o que um label significava, ou o que fazer quando algo corria mal.',
       'Treze meses depois, o OneRAK está em produção: uma experiência unificada que abrange os 18 serviços principais nos três portais, construída sobre um Design Language System partilhado, e validada de ponta a ponta com os mesmos investidores e agentes que tinham dificuldades com os portais originais. O sucesso nas tarefas nos serviços redesenhados está agora em 97,8%, o tempo médio de conclusão da jornada principal de Licença Instantânea caiu de 32 minutos para 11, e as chamadas de agentes para o IT interno a perguntar pelo estado caíram 82%.',
     ],
-    researchTitle: 'Delinear a Investigação',
+    researchTitle: 'Delinear a investigação',
     researchIntro: 'Antes de redesenhar um único ecrã, a equipa precisava de um retrato factual de onde os portais atuais realmente falhavam — não de suposições sobre o que "UX governamental moderna" deveria parecer. A fase de Discover decorreu em cinco pistas paralelas.',
     track1Title: 'Revisão de Documentos e Stakeholders',
     track1Body: 'A equipa reviu mais de 50 documentos existentes (RFP, mapas de processo, auditorias anteriores) e realizou mais de 45 sessões de entrevista a stakeholders em todas as divisões da autoridade, além de 3 sessões de visão de design, 3 percursos completos pelos portais e 4 entrevistas de foco dedicadas a agentes — construindo uma imagem factual e partilhada dos objetivos de negócio, restrições técnicas e pontos de dor internos antes de qualquer trabalho de design começar.',
@@ -265,7 +265,7 @@ const copy = {
     quote2Attr: '— agente de campo, entrevista de usabilidade',
     track5Title: 'Benchmarking Competitivo e Global',
     track5Intro: 'Uma análise estruturada de tendências de UX, UI e tecnologia em duas plataformas locais dos EAU e cinco internacionais, para separar padrões best-in-class de funcionalidades que só pareciam impressionantes. Cada descoberta ficou ligada a uma nota de "porque importa", alimentando requisitos e não só inspiração.',
-    trendTitle: 'Análise de Tendências',
+    trendTitle: 'Análise de tendências',
     trendColumns: ['Tema', 'Padrão de referência', 'Porque importa para o OneRAK'],
     trendRows: [
       ['Design mobile-first', 'TAMM (EAU): pedido de licença completo no telemóvel, com gravação automática e progresso', 'Os investidores candidatam-se em viagem ou a fazer várias coisas'],
@@ -274,13 +274,13 @@ const copy = {
       ['Orientação com IA', 'GoBusiness (SG), GOV.UK Chat: a IA sugere a licença ou o passo seguinte', 'Substitui jargão como "Open branch" por linguagem orientada ao resultado'],
       ['Design systems partilhados', 'GOV.UK Design System: uma biblioteca de componentes em todos os serviços', 'Precedente para um DLS partilhado em vez de três estilos próprios'],
     ],
-    localTitle: 'Benchmark Local — EAU',
+    localTitle: 'Benchmark local: EAU',
     localItems: [
       ['TAMM 3.0', 'mobile-first, poucos cliques, um assistente de IA que sugere as ações seguintes e estado em direto em cada pedido.'],
       ['UAE Pass', 'OCR de passaporte que preenche os campos de identidade e uma identidade verificada reutilizável entre serviços.'],
       ['U-Ask', 'um chatbot de IA generativa que responde em linguagem simples, em árabe, inglês e português.'],
     ],
-    worldTitle: 'Benchmark Mundial',
+    worldTitle: 'Benchmark mundial',
     worldColumns: ['Mercado', 'Plataforma', 'Padrão exportável'],
     worldRows: [
       ['Singapura', 'GoBusiness', 'Balcão único para 120+ e-serviços; o e-Adviser de IA recomenda licenças'],
@@ -292,7 +292,7 @@ const copy = {
       ['Nova Zelândia', 'RealMe', 'Um login seguro em serviços públicos e privados'],
     ],
     track5Closing: 'Três padrões repetiram-se em todo o lado — identidade digital reutilizável, estado em tempo real e um design system partilhado — e tornaram-se requisitos não negociáveis do OneRAK, moldando a decisão do Design Language System abaixo.',
-    personasTitle: 'Mostrar o Processo de Design',
+    personasTitle: 'Mostrar o processo de design',
     personasIntro: 'Personas Antes de Pixels — a investigação deixou claro que "o utilizador" era, na verdade, pelo menos duas populações estruturalmente diferentes, e cada uma precisava do seu próprio modelo de persona em vez de um arquétipo genérico de investidor.',
     personas: [
       {
@@ -308,9 +308,9 @@ const copy = {
         note: 'Como os parceiros Strategic e Growth gerem clientes finais em nome próprio, o modelo de persona também teve de ter em conta sub-utilizadores — os próprios clientes do agente, que recebem acesso limitado ao portal através do agente em vez de uma relação direta com a autoridade.' as string | null,
       },
     ],
-    journeysTitle: 'Jornadas — Estado Atual Antes do Estado-Alvo',
+    journeysTitle: 'Jornadas: estado atual antes do estado-alvo',
     journeysBody: 'Em vez de avançar diretamente para uma jornada de estado-alvo, a equipa mapeou primeiro as jornadas no estado atual nos dois portais, face aos requisitos de alto nível que cada serviço precisava de cumprir. Isto produziu um inventário partilhado de onde cada um dos 18 serviços em âmbito falhava — licenciamento e registo, processamento de vistos, renovações e alterações — com cada ponto de dor associado a um passo específico de uma jornada específica, para que Design e Build herdassem um backlog priorizado e ligado a evidência, em vez de uma lista de desejos genérica.',
-    dlsTitle: 'Um Design Language System, Não Três Estilos Próprios',
+    dlsTitle: 'Um design language system, não três estilos próprios',
     dlsBody: 'A decisão estrutural mais consequente a sair do Discover foi arquitetural, não visual: os dois portais passariam a partilhar um único Design Language System em vez de cada um manter a sua própria biblioteca de componentes. O DLS do OneRAK define princípios de design, WCAG 2.1 e normas regionais de acessibilidade, fundamentos de layout, e uma biblioteca de padrões de interação em produção — construída e mantida em Figma para tokens e componentes, espelhada em Storybook para que a engenharia construa e teste contra a mesma fonte de verdade.',
     dlsPoints: [
       ['Porque importa', 'Estados de foco, validação inline e texto de ajuda acessível por tab passaram a ser requisitos ao nível do DLS, em vez de uma correção ecrã a ecrã.'],
@@ -323,7 +323,7 @@ const copy = {
       'A investigação continuava a revelar a mesma causa-raiz com roupagens diferentes: três equipas a resolver os mesmos problemas de acessibilidade e clareza de forma independente, em backends incompatíveis, sem uma fonte de verdade partilhada sobre o que "bom" significava.',
       'Isso reformulou o briefing. O entregável não eram três portais redesenhados — era um Design Language System que tornava cada ecrã futuro, em qualquer uma das três plataformas, conforme e consistente por construção. Corrigir 18 serviços foi a prova; o DLS é o que escala para além deles.',
     ],
-    dsFirstTitle: 'Design System Primeiro',
+    dsFirstTitle: 'Design system primeiro',
     dsFirst: [
       'Em vez de desenhar ecrãs diretamente, a equipa começou por construir o Design Language System do OneRAK — uma biblioteca de componentes documentada em Storybook, cobrindo tokens, átomos, moléculas e organismos — antes de qualquer ecrã de produto ser fechado. Esta decisão, tomada na terceira semana da colaboração, revelou-se comercialmente crítica: permitiu workstreams paralelos em três equipas de developers sem deriva visual, e reduziu os ciclos de design QA em cerca de 40%.',
       'O DLS foi entregue com 140 componentes em 4 contextos de tema (investidor, agente, interno governamental, mobile), anotações completas de acessibilidade, e um modelo de governança que cobre como novos componentes são propostos, revistos e promovidos a produção.',
@@ -333,7 +333,7 @@ const copy = {
       'A decisão de design mais contestada foi o modelo de conta unificado — um login, um perfil, vários papéis. A equipa técnica pressionou inicialmente por experiências autenticadas separadas por portal. Mantivemos a posição: uma única conta com troca de papel é a única arquitetura que reflete como os investidores reais operam de facto. Um agente a gerir 12 clientes não quer 12 logins.',
       'Os testes com utilizadores na semana 8, com 14 utilizadores representativos, confirmaram a hipótese: a conclusão de tarefas no modelo unificado superou a referência de portais separados em 34 pontos percentuais à primeira tentativa.',
     ],
-    rejectedTitle: 'Decisões Chave — O Que Rejeitámos',
+    rejectedTitle: 'Decisões chave: o que rejeitámos',
     rejectedIntro: 'Cada decisão estrutural passou por pelo menos uma direção rejeitada. Documentar essas é onde está o verdadeiro raciocínio.',
     rejectedLabel: 'Rejeitado — ',
     chosenLabel: 'Escolhido em vez disso: ',
@@ -355,7 +355,7 @@ const copy = {
         chosen: 'Um indicador de estado transparente, estilo diário, com notificações push em tempo real em cada ponto de decisão.',
       },
     ],
-    galleryTitle: 'A Experiência Redesenhada',
+    galleryTitle: 'A experiência redesenhada',
     galleryIntro: 'Cinco ecrãs do protótipo OneRAK em produção, cada um ligado diretamente a uma descoberta específica do Discover — não um redesign genérico, mas uma correção documentada para um problema documentado.',
     prototypeScreens: [
       { title: 'Indicador de estado — atividade da candidatura', caption: 'Indicador de estado estilo diário, com estados de notificação push em tempo real. Responde diretamente ao principal ponto de dor dos agentes: "submetemos, mas não há confirmação — não sabemos o que acontece a seguir."' },

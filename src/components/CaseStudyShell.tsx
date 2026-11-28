@@ -49,6 +49,8 @@ interface MetaItem {
 interface StatItem {
   value: string
   label: string
+  /** the orange dot marks the outcome metric, not a scope figure */
+  outcome?: boolean
 }
 
 interface CaseStudyShellProps {
@@ -217,11 +219,11 @@ export default function CaseStudyShell({ title, description, meta, stats, accent
 
           {stats.length > 0 && (
             <ul className="cs-herostats" style={{ '--stat-cols': stats.length } as React.CSSProperties}>
-              {stats.map(({ value, label }, i) => (
+              {stats.map(({ value, label, outcome }) => (
                 <li key={label} className="cs-herostat">
                   <div className="cs-herostat-num" style={{ color: accentColor }}>
                     <span className="cs-herostat-figure">
-                      {i === 0 && <span aria-hidden="true" className="cs-herostat-dot" />}
+                      {outcome && <span aria-hidden="true" className="cs-herostat-dot" />}
                       <Counter value={value} />
                     </span>
                   </div>
