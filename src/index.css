@@ -1761,13 +1761,13 @@ html { scrollbar-gutter: stable; }
 .jw { display: none; }
 @media (min-width: 1100px) {
   :root { --jw-r: clamp(300px, 36vw, 500px); }
-  .jw { --jw-step: 30deg; display: block; position: fixed; left: 0; top: 50%; width: var(--jw-r); height: calc(var(--jw-r) * 2); margin-top: calc(var(--jw-r) * -1); z-index: 0; overflow: hidden; pointer-events: none; opacity: var(--jw-v, 0); transform: translateX(calc((1 - var(--jw-v, 0)) * -48px)); }
+  .jw { --jw-step: 30deg; display: block; position: fixed; left: 0; top: 50%; width: var(--jw-r); height: calc(var(--jw-r) * 2); margin-top: calc(var(--jw-r) * -1); z-index: 0; overflow: hidden; pointer-events: none; opacity: var(--jw-e, 1); }
   .jw-disc { position: absolute; left: calc(var(--jw-r) * -1); top: 0; width: calc(var(--jw-r) * 2); height: 100%; border-radius: 50%; }
   /* a thick, soft-blue line in the weight of the logo strokes; the role dots sit on it */
   /* same blue as the selected menu pill; the line is about twice the active dot, as the logo's bar is to its orange dot */
-  .jw-ticks { position: absolute; inset: 8px; border-radius: 50%; border: 22px solid #F2F6FF; }
+  .jw-ticks { position: absolute; inset: 8px; border-radius: 50%; border: 22px solid #F2F6FF; opacity: var(--jw-v, 0); transform: translateX(calc((1 - var(--jw-v, 0)) * -48px)); }
   .jw-item { position: absolute; left: 0; top: 50%; width: 0; height: 0; transform: rotate(calc((var(--i) - var(--f, 0)) * var(--jw-step))); will-change: transform, opacity; }
-  .jw-dot { position: absolute; left: calc(var(--jw-r) - 19px); top: 0; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: #FFFFFF; border: 2px solid #9DB3F2; box-sizing: border-box; transition: transform 240ms var(--ease-out), background-color 240ms var(--ease-out), border-color 240ms var(--ease-out); }
+  .jw-dot { position: absolute; left: calc(var(--jw-r) - 19px); top: 0; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: #FFFFFF; border: 2px solid #9DB3F2; box-sizing: border-box; opacity: var(--jw-v, 0); transition: transform 240ms var(--ease-out), background-color 240ms var(--ease-out), border-color 240ms var(--ease-out); }
   .jw-item.active .jw-dot { transform: scale(1.5); background: var(--color-accent); border-color: var(--color-accent); }
   /* the label rides the wheel but is turned back so the text always reads horizontally */
   .jw-label { position: absolute; left: calc(var(--jw-r) * 0.32); top: 0; display: flex; flex-direction: column; gap: 2px; white-space: nowrap; transform-origin: 0 50%; translate: 0 -50%; rotate: calc((var(--i) - var(--f, 0)) * var(--jw-step) * -1); scale: var(--s, 1); }
@@ -1777,7 +1777,7 @@ html { scrollbar-gutter: stable; }
   /* make room: the timeline column steps right of the wheel */
   .journey-timeline { margin-left: calc(var(--jw-r) + 40px) !important; margin-right: 24px !important; max-width: 760px !important; }
 }
-@media (prefers-reduced-motion: reduce) { .jw { transform: none; } .jw-dot, .jw-company { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .jw-ticks { transform: none; } .jw-dot, .jw-company { transition: none; } }
 
 /* Journey rows: date sits above the title in the same column (no separate date column), text capped for reading */
 .timeline-row { grid-template-columns: minmax(0, 1fr) !important; gap: 8px !important; max-width: 680px; }

@@ -36,17 +36,18 @@ export default function JourneyWheel({ items }: { items: WheelItem[] }) {
       el.style.setProperty('--f', f.toFixed(3))
       nodes.forEach((n, i) => {
         const d = Math.abs(i - f)
-        n.style.opacity = String(Math.max(0, 1 - d * 0.55))
+        n.style.opacity = String(Math.max(0, 1 - d * 0.4))
         // perspective: the selected role keeps full size, neighbours shrink with distance
         n.style.setProperty('--s', Math.max(0.5, 1 - d * 0.26).toFixed(3))
         n.classList.toggle('active', d < 0.5)
       })
       const last = list[list.length - 1].getBoundingClientRect()
-      // the wheel arrives as the page heading leaves: hidden while the heading is fully in view, whole once it has gone under the menu
+      // the labels are there from the start (a preview of the dates and places to come); the ring and dots arrive as the page heading leaves
       const h = document.querySelector<HTMLElement>('.journey-head h1')
       const vTop = h ? 1 - Math.min(1, Math.max(0, (h.getBoundingClientRect().bottom - 80) / 240)) : 1
       const vEnd = Math.min(1, Math.max(0, (last.bottom - vh * 0.15) / (vh * 0.15)))
-      el.style.setProperty('--jw-v', Math.min(vTop, vEnd).toFixed(3))
+      el.style.setProperty('--jw-v', vTop.toFixed(3))
+      el.style.setProperty('--jw-e', vEnd.toFixed(3))
     }
     // give the first and last title room to reach the middle of the screen, so the dot is on line at both ends
     const layout = () => {
