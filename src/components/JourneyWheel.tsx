@@ -41,9 +41,12 @@ export default function JourneyWheel({ items }: { items: WheelItem[] }) {
         n.style.setProperty('--s', Math.max(0.5, 1 - d * 0.26).toFixed(3))
         n.classList.toggle('active', d < 0.5)
       })
-      const first = list[0].getBoundingClientRect()
       const last = list[list.length - 1].getBoundingClientRect()
-      el.classList.toggle('shown', first.top < vh * 0.75 && last.bottom > vh * 0.25)
+      // the wheel arrives as the page heading leaves: hidden while the heading is fully in view, whole once it has gone under the menu
+      const h = document.querySelector<HTMLElement>('.journey-head h1')
+      const vTop = h ? 1 - Math.min(1, Math.max(0, (h.getBoundingClientRect().bottom - 80) / 240)) : 1
+      const vEnd = Math.min(1, Math.max(0, (last.bottom - vh * 0.15) / (vh * 0.15)))
+      el.style.setProperty('--jw-v', Math.min(vTop, vEnd).toFixed(3))
     }
     // give the first and last title room to reach the middle of the screen, so the dot is on line at both ends
     const layout = () => {

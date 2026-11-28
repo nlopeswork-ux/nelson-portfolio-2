@@ -1761,8 +1761,7 @@ html { scrollbar-gutter: stable; }
 .jw { display: none; }
 @media (min-width: 1100px) {
   :root { --jw-r: clamp(300px, 36vw, 500px); }
-  .jw { --jw-step: 30deg; display: block; position: fixed; left: 0; top: 50%; width: var(--jw-r); height: calc(var(--jw-r) * 2); margin-top: calc(var(--jw-r) * -1); z-index: 0; overflow: hidden; pointer-events: none; opacity: 0; transform: translateX(-16px); /* behind all page content */ transition: opacity 400ms var(--ease-out), transform 400ms var(--ease-out); }
-  .jw.shown { opacity: 1; transform: none; }
+  .jw { --jw-step: 30deg; display: block; position: fixed; left: 0; top: 50%; width: var(--jw-r); height: calc(var(--jw-r) * 2); margin-top: calc(var(--jw-r) * -1); z-index: 0; overflow: hidden; pointer-events: none; opacity: var(--jw-v, 0); transform: translateX(calc((1 - var(--jw-v, 0)) * -48px)); }
   .jw-disc { position: absolute; left: calc(var(--jw-r) * -1); top: 0; width: calc(var(--jw-r) * 2); height: 100%; border-radius: 50%; }
   /* a thick, soft-blue line in the weight of the logo strokes; the role dots sit on it */
   /* same blue as the selected menu pill; the line is about twice the active dot, as the logo's bar is to its orange dot */
@@ -1778,7 +1777,7 @@ html { scrollbar-gutter: stable; }
   /* make room: the timeline column steps right of the wheel */
   .journey-timeline { margin-left: calc(var(--jw-r) + 40px) !important; margin-right: 24px !important; max-width: 760px !important; }
 }
-@media (prefers-reduced-motion: reduce) { .jw { transition: opacity 200ms ease; transform: none; } .jw-dot, .jw-company { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .jw { transform: none; } .jw-dot, .jw-company { transition: none; } }
 
 /* Journey rows: date sits above the title in the same column (no separate date column), text capped for reading */
 .timeline-row { grid-template-columns: minmax(0, 1fr) !important; gap: 8px !important; max-width: 680px; }
