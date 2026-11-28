@@ -96,7 +96,7 @@ export default function Journey() {
   const [deloitteOpen, setDeloitteOpen] = useState(false)
 
   return (
-    <div style={{ position: 'relative', overflow: 'hidden', background: '#FFFFFF', minHeight: '100vh' }}>
+    <div className="journey-page" style={{ position: 'relative', overflow: 'hidden', background: '#FFFFFF', minHeight: '100vh' }}>
       <Nav />
 
       {/* HEADER */}
