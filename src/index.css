@@ -1495,7 +1495,7 @@ html { scrollbar-gutter: stable; }
   .hv1-hero-grid { gap: 0; }
   .hv1-hero-actions { margin-bottom: 0; }
   .hv1-hero-copy { position: relative; z-index: 1; }
-  .hv1-hero-media { margin: -40px 0 -88px; }
+  .hv1-hero-media { margin: 20px 0 -64px; }
 }
 
 /* Homepage v1: Work / Journey / About as three tall cards, same surface as the Work page case cards */
