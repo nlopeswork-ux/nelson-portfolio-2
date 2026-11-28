@@ -1505,7 +1505,8 @@ html { scrollbar-gutter: stable; }
   .about-photo-wrap { width: 100%; animation: none; }
   .about-photo { height: auto; aspect-ratio: 16 / 10; }
   .about-brush { right: 4px; bottom: -64px; width: 150px; }
-  .about-photo img { object-position: 52% 34%; }
+  /* tighter on the face so the street on the right never shows */
+  .about-photo img { object-position: 52% 41%; transform: scale(1.9); transform-origin: 52% 50%; }
 }
 
 /* Case studies on mobile: wide media runs edge to edge (cancels the 20px page gutter) */
