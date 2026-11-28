@@ -18,7 +18,7 @@ const copy = {
     stats: [
       { value: '5', label: 'external user roles served' },
       { value: '15', label: 'internal user roles' },
-      { outcome: true, value: '4', label: 'annual delivery phases' },
+      { value: '4', label: 'annual delivery phases' },
     ],
     contextLabel: 'Context',
     context1: 'The Fund is a national labour fund, funding skills, employment and enterprise-growth programmes for eligible individuals and private-sector companies. Before 2023, none of that ran through a portal — applications, documents, approvals, payment claims and status updates were handled entirely through email correspondence and in-person visits. There was no self-service channel and no shared case record between an applicant and the Fund.',
@@ -137,7 +137,7 @@ const copy = {
       'Vendor Portal', 'Banking Portal', 'Job Centre Portal',
       'Internal Operations Platform', 'AI-Assisted Operational Services (2026, current)',
     ],
-    validationLabel: 'Validation & Continuous Product Iteration',
+    validationLabel: 'Validation and continuous iteration',
     validationIntro: 'Validation ran as a continuous activity, not a single usability-testing pass. Every year has included a recurring cycle of client retrospective workshops, run specifically to identify and implement quick wins. One full cycle is documented in a dated internal deliverable ("UX Monitoring," the Fund, 20 May 2024) reviewing three flows: Customer Application, Assessment & Approval, and E-Bill Payments.',
     validationColumns: ['Flow', 'Category', 'Quick win'],
     validationRows: [
@@ -178,7 +178,7 @@ const copy = {
     stats: [
       { value: '5', label: 'papéis de utilizador externos servidos' },
       { value: '15', label: 'papéis de utilizador internos' },
-      { outcome: true, value: '4', label: 'fases anuais de entrega' },
+      { value: '4', label: 'fases anuais de entrega' },
     ],
     contextLabel: 'Contexto',
     context1: 'O Fundo é um fundo laboral nacional, que financia programas de competências, emprego e crescimento empresarial para indivíduos e empresas privadas elegíveis. Antes de 2023, nada disso passava por um portal — candidaturas, documentos, aprovações, pedidos de pagamento e atualizações de estado eram tratados inteiramente por correspondência de email e visitas presenciais. Não existia canal de self-service nem um registo de caso partilhado entre um candidato e o Fundo.',
@@ -297,7 +297,7 @@ const copy = {
       'Portal Fornecedor', 'Portal Bancário', 'Portal Job Centre',
       'Plataforma de Operações Internas', 'Serviços Operacionais Assistidos por IA (2026, atual)',
     ],
-    validationLabel: 'Validação e Iteração Contínua do Produto',
+    validationLabel: 'Validação e iteração contínua',
     validationIntro: 'A validação decorreu como uma atividade contínua, não uma única ronda de testes de usabilidade. Todos os anos incluíram um ciclo recorrente de workshops de retrospetiva com o cliente, realizados especificamente para identificar e implementar quick wins. Um ciclo completo está documentado num entregável interno datado ("UX Monitoring", o Fundo, 20 de maio de 2024), revendo três fluxos: Customer Application, Assessment & Approval e E-Bill Payments.',
     validationColumns: ['Fluxo', 'Categoria', 'Quick win'],
     validationRows: [

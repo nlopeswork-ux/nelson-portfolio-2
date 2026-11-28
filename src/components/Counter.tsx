@@ -4,33 +4,44 @@ interface ParsedValue {
   prefix: string
   suffix: string
   target: number
-  hasComma: boolean
+  group: string // thousands separator as written: ',' (EN), '.' (PT) or ''
+  decimalSep: string // decimal separator as written: '.' (EN) or ',' (PT)
   decimals: number
 }
 
-const NUMBER_PATTERN = /^(\D*)([\d,]*\d(?:\.\d+)?)(.*)$/
+const NUMBER_PATTERN = /^(\D*)(\d[\d.,]*\d|\d)(.*)$/
 
+// Reads "1,000+", "1.000+", "97.8%" and "97,8%" in the format they were written.
+// A comma followed by 1 or 2 digits at the end of the number is a decimal comma (PT).
 function parseValue(raw: string): ParsedValue | null {
   const match = raw.match(NUMBER_PATTERN)
   if (!match) return null
   const [, prefix, numStr, suffix] = match
-  const target = parseFloat(numStr.replace(/,/g, ''))
-  if (Number.isNaN(target)) return null
-  return {
-    prefix,
-    suffix,
-    target,
-    hasComma: numStr.includes(','),
-    decimals: numStr.includes('.') ? numStr.split('.')[1].length : 0,
+  let group = '', decimalSep = '.', decimals = 0, canonical = numStr
+  if (/^\d{1,3}(,\d{3})+(\.\d+)?$/.test(numStr)) {
+    group = ','
+    canonical = numStr.replace(/,/g, '')
+  } else if (/^\d{1,3}(\.\d{3})+(,\d{1,2})?$/.test(numStr)) {
+    group = '.'
+    decimalSep = ','
+    canonical = numStr.replace(/\./g, '').replace(',', '.')
+  } else if (/^\d+,\d{1,2}$/.test(numStr)) {
+    decimalSep = ','
+    canonical = numStr.replace(',', '.')
+  } else if (!/^\d+(\.\d+)?$/.test(numStr)) {
+    return null
   }
+  const target = parseFloat(canonical)
+  if (Number.isNaN(target)) return null
+  if (canonical.includes('.')) decimals = canonical.split('.')[1].length
+  return { prefix, suffix, target, group, decimalSep, decimals }
 }
 
-function formatNumber(n: number, { hasComma, decimals }: ParsedValue): string {
+function formatNumber(n: number, { group, decimalSep, decimals }: ParsedValue): string {
   const rounded = decimals > 0 ? n.toFixed(decimals) : Math.round(n).toString()
-  if (!hasComma) return rounded
   const [intPart, decPart] = rounded.split('.')
-  const withCommas = intPart.replace(/\B(?=(\d{3})+(?!\d))/g, ',')
-  return decPart ? `${withCommas}.${decPart}` : withCommas
+  const grouped = group ? intPart.replace(/\B(?=(\d{3})+(?!\d))/g, group) : intPart
+  return decPart ? `${grouped}${decimalSep}${decPart}` : grouped
 }
 
 const DURATION = 700
