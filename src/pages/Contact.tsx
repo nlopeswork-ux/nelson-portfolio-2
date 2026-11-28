@@ -7,7 +7,6 @@ import TitleStop from '../components/TitleStop'
 
 const copy = {
   en: {
-    eyebrow: 'Contact',
     title: 'Tell me which decision you need to get right',
     subtitle: 'No forms. Pick the channel that suits you.',
     emailLabel: 'Email',
@@ -19,7 +18,6 @@ const copy = {
     footerNote: 'Based in Lisbon, working with teams anywhere.',
   },
   pt: {
-    eyebrow: 'Contacto',
     title: 'Conta-me que decisão precisas de acertar',
     subtitle: 'Sem formulários. Escolhe o canal que te der mais jeito.',
     emailLabel: 'Email',
@@ -57,7 +55,6 @@ export default function Contact() {
 
       <div ref={ref} style={{ position: 'relative', padding: 'clamp(140px,13vw,156px) 32px 140px', maxWidth: 1200, margin: '0 auto', opacity: visible ? 1 : 0, transform: visible ? 'translateY(0)' : 'translateY(16px)', transition: 'opacity 600ms ease-out, transform 600ms ease-out' }}>
         <div style={{ textAlign: 'center', maxWidth: 640, margin: '0 auto 64px' }}>
-          <div style={{ fontSize: 14, fontWeight: 600, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#001A5C', marginBottom: 20 }}>{t.eyebrow}</div>
           <h1 style={{ fontSize: 'clamp(34px,5vw,54px)', lineHeight: 1.1, fontWeight: 800, letterSpacing: '-0.02em', color: 'var(--ink-headline)', margin: '0 0 20px' }}>
             {t.title}<TitleStop />
           </h1>

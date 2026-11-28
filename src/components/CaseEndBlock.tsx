@@ -6,7 +6,7 @@ import { randomCases } from './relatedCases'
 
 const copy = {
   en: {
-    ctaTitle: "Have a hard decision to design? Let's talk.",
+    ctaTitle: "Facing a hard decision? Let's design it together.",
     ctaSub: 'Based in Lisbon, working with teams anywhere.',
     ctaButton: 'Get in touch',
     workTitle: "While you're here",
@@ -14,7 +14,7 @@ const copy = {
     allWork: 'See all work',
   },
   pt: {
-    ctaTitle: 'Tens uma decisão difícil para desenhar? Vamos falar.',
+    ctaTitle: 'Tens uma decisão difícil pela frente? Vamos desenhá-la juntos.',
     ctaSub: 'Em Lisboa, a trabalhar com equipas em qualquer lugar.',
     ctaButton: 'Contactar',
     workTitle: 'Já que estás aqui',
