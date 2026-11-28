@@ -14,7 +14,9 @@ export default function JourneyWheel({ items }: { items: WheelItem[] }) {
     if (!el) return
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const nodes = Array.from(el.querySelectorAll<HTMLElement>('.jw-item'))
-    const rows = () => Array.from(document.querySelectorAll<HTMLElement>('[data-role-row]'))
+    // each role is tracked by its title line (the first visible line of its row)
+    const rows = () => Array.from(document.querySelectorAll<HTMLElement>('[data-role-row] h3'))
+    const refY = () => window.innerHeight * 0.5 // the wheel's 3 o'clock sits on the viewport's middle
     let raf = 0
 
     const update = () => {
@@ -22,7 +24,7 @@ export default function JourneyWheel({ items }: { items: WheelItem[] }) {
       const list = rows()
       if (list.length < 2) return
       const vh = window.innerHeight
-      const ref = vh * 0.42
+      const ref = refY()
       const centres = list.map(r => { const b = r.getBoundingClientRect(); return b.top + b.height / 2 })
       let f = 0
       if (ref >= centres[centres.length - 1]) f = list.length - 1
@@ -43,11 +45,29 @@ export default function JourneyWheel({ items }: { items: WheelItem[] }) {
       const last = list[list.length - 1].getBoundingClientRect()
       el.classList.toggle('shown', first.top < vh * 0.75 && last.bottom > vh * 0.25)
     }
+    // give the first and last title room to reach the middle of the screen, so the dot is on line at both ends
+    const layout = () => {
+      const tl = document.querySelector<HTMLElement>('.journey-timeline')
+      if (!tl) return
+      tl.style.removeProperty('--tl-pt'); tl.style.removeProperty('--tl-pb')
+      if (!window.matchMedia('(min-width: 1100px)').matches) return
+      const list = rows()
+      if (!list.length) return
+      const mid = (e: HTMLElement) => { const b = e.getBoundingClientRect(); return b.top + window.scrollY + b.height / 2 }
+      const vh = window.innerHeight
+      const pt = 40 + Math.max(0, vh * 0.5 - mid(list[0]))
+      const below = document.documentElement.scrollHeight - mid(list[list.length - 1])
+      const pb = 140 + Math.max(0, vh * 0.5 - below)
+      tl.style.setProperty('--tl-pt', pt + 'px'); tl.style.setProperty('--tl-pb', pb + 'px')
+      onScroll()
+    }
     const onScroll = () => { if (!raf) raf = requestAnimationFrame(update) }
     update()
+    layout()
+    document.fonts?.ready.then(layout)
     window.addEventListener('scroll', onScroll, { passive: true })
-    window.addEventListener('resize', onScroll)
-    return () => { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); if (raf) cancelAnimationFrame(raf) }
+    window.addEventListener('resize', layout)
+    return () => { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', layout); if (raf) cancelAnimationFrame(raf) }
   }, [items])
 
   return (

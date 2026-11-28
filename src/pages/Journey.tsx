@@ -12,7 +12,7 @@ const divider = <div style={{ height: 1, background: '#EAF1FF' }} />
 function TimelineRow({ period, children }: { period: string; marker?: 'current' | 'milestone'; children: React.ReactNode }) {
   return (
     <div className="timeline-row" data-role-row style={{ padding: '32px 0 32px 0', borderRadius: 16 }}>
-      <div style={{ display: 'flex', alignItems: 'center', alignSelf: 'start', gap: 10, fontSize: 14, fontWeight: 600, color: '#001A5C', paddingTop: 4 }}>
+      <div className="tl-date" style={{ display: 'flex', alignItems: 'center', alignSelf: 'start', gap: 10, fontSize: 14, fontWeight: 600, color: '#001A5C', paddingTop: 4 }}>
         {period}
       </div>
       <div>{children}</div>
@@ -110,13 +110,13 @@ export default function Journey() {
       <JourneyWheel items={t.roles.map(r => ({ period: r.period, company: r.company }))} />
 
       {/* TIMELINE */}
-      <div className="journey-timeline" style={{ position: 'relative', padding: '40px 32px 140px', maxWidth: 1200, margin: '0 auto' }}>
+      <div className="journey-timeline" style={{ position: 'relative', padding: '0 32px', paddingTop: 'var(--tl-pt, 40px)', paddingBottom: 'var(--tl-pb, 140px)', maxWidth: 1200, margin: '0 auto' }}>
         <div style={{ display: 'flex', flexDirection: 'column' }}>
 
           {/* KPMG */}
           <TimelineRow period={t.roles[0].period} marker="current">
             <h3 style={{ fontSize: 20, fontWeight: 700, color: 'var(--ink-headline)', margin: '0 0 4px' }}>{t.roles[0].title}</h3>
-            <div style={{ fontSize: 15, fontWeight: 500, color: '#5A5F73', marginBottom: 12 }}>{t.roles[0].company}</div>
+            <div className="tl-company" style={{ fontSize: 15, fontWeight: 500, color: '#5A5F73', marginBottom: 12 }}>{t.roles[0].company}</div>
             <p style={{ fontSize: 16, lineHeight: 1.7, color: '#5A5F73', margin: '0 0 16px' }}>{t.roles[0].body}</p>
             <button type="button" aria-expanded={kpmgOpen} className="engagement-toggle" onClick={() => setKpmgOpen(o => !o)}>
               {kpmgOpen ? <>{t.hideEngagements}<ChevronUp size={14} /></> : <>{t.showEngagements}<ChevronDown size={14} /></>}
@@ -146,7 +146,7 @@ export default function Journey() {
           {/* Deloitte */}
           <TimelineRow period={t.roles[1].period} marker="milestone">
             <h3 style={{ fontSize: 20, fontWeight: 700, color: 'var(--ink-headline)', margin: '0 0 4px' }}>{t.roles[1].title}</h3>
-            <div style={{ fontSize: 15, fontWeight: 500, color: '#5A5F73', marginBottom: 12 }}>{t.roles[1].company}</div>
+            <div className="tl-company" style={{ fontSize: 15, fontWeight: 500, color: '#5A5F73', marginBottom: 12 }}>{t.roles[1].company}</div>
             <p style={{ fontSize: 16, lineHeight: 1.7, color: '#5A5F73', margin: '0 0 16px' }}>{t.roles[1].body}</p>
             <button type="button" aria-expanded={deloitteOpen} className="engagement-toggle" onClick={() => setDeloitteOpen(o => !o)}>
               {deloitteOpen ? <>{t.hideEngagements}<ChevronUp size={14} /></> : <>{t.showEngagements}<ChevronDown size={14} /></>}
@@ -176,7 +176,7 @@ export default function Journey() {
           {/* Wingman */}
           <TimelineRow period={t.roles[2].period}>
             <h3 style={{ fontSize: 20, fontWeight: 700, color: 'var(--ink-headline)', margin: '0 0 4px' }}>{t.roles[2].title}</h3>
-            <div style={{ fontSize: 15, fontWeight: 500, color: '#5A5F73', marginBottom: 12 }}>{t.roles[2].company}</div>
+            <div className="tl-company" style={{ fontSize: 15, fontWeight: 500, color: '#5A5F73', marginBottom: 12 }}>{t.roles[2].company}</div>
             <p style={{ fontSize: 16, lineHeight: 1.7, color: '#5A5F73', margin: 0 }}>{t.roles[2].body}</p>
           </TimelineRow>
 
@@ -185,7 +185,7 @@ export default function Journey() {
           {/* Ogilvy */}
           <TimelineRow period={t.roles[3].period}>
             <h3 style={{ fontSize: 20, fontWeight: 700, color: 'var(--ink-headline)', margin: '0 0 4px' }}>{t.roles[3].title}</h3>
-            <div style={{ fontSize: 15, fontWeight: 500, color: '#5A5F73', marginBottom: 12 }}>{t.roles[3].company}</div>
+            <div className="tl-company" style={{ fontSize: 15, fontWeight: 500, color: '#5A5F73', marginBottom: 12 }}>{t.roles[3].company}</div>
             <p style={{ fontSize: 16, lineHeight: 1.7, color: '#5A5F73', margin: 0 }}>{t.roles[3].body}</p>
           </TimelineRow>
 
@@ -194,7 +194,7 @@ export default function Journey() {
           {/* Biocol */}
           <TimelineRow period={t.roles[4].period}>
             <h3 style={{ fontSize: 20, fontWeight: 700, color: 'var(--ink-headline)', margin: '0 0 4px' }}>{t.roles[4].title}</h3>
-            <div style={{ fontSize: 15, fontWeight: 500, color: '#5A5F73', marginBottom: 12 }}>{t.roles[4].company}</div>
+            <div className="tl-company" style={{ fontSize: 15, fontWeight: 500, color: '#5A5F73', marginBottom: 12 }}>{t.roles[4].company}</div>
             <p style={{ fontSize: 16, lineHeight: 1.7, color: '#5A5F73', margin: 0 }}>{t.roles[4].body}</p>
           </TimelineRow>
 
