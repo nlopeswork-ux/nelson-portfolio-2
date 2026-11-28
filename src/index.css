@@ -1770,10 +1770,12 @@ html { scrollbar-gutter: stable; }
   .jw-dot { position: absolute; left: calc(var(--jw-r) - 19px); top: 0; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: #FFFFFF; border: 2px solid #9DB3F2; box-sizing: border-box; opacity: var(--jw-v, 0); transition: transform 240ms var(--ease-out), background-color 240ms var(--ease-out), border-color 240ms var(--ease-out); }
   .jw-item.active .jw-dot { transform: scale(1.5); background: var(--color-accent); border-color: var(--color-accent); }
   /* the label rides the wheel but is turned back so the text always reads horizontally */
-  .jw-label { position: absolute; left: calc(var(--jw-r) * 0.32); top: 0; display: flex; flex-direction: column; gap: 2px; white-space: nowrap; transform-origin: 0 50%; translate: 0 -50%; rotate: calc((var(--i) - var(--f, 0)) * var(--jw-step) * -1); scale: var(--s, 1); }
+  .jw-label { position: absolute; left: calc(var(--jw-r) * 0.32 - 10px); top: 0; padding: 6px 10px; margin: 0; border: 0; background: none; font: inherit; text-align: left; cursor: pointer; pointer-events: auto; border-radius: 10px; display: flex; flex-direction: column; gap: 2px; white-space: nowrap; transform-origin: 0 50%; translate: 0 -50%; rotate: calc((var(--i) - var(--f, 0)) * var(--jw-step) * -1); scale: var(--s, 1); }
   .jw-period { font-size: 14px; font-weight: 600; line-height: 1.2; color: var(--color-index); font-variant-numeric: tabular-nums; }
   .jw-company { font-family: var(--font-display); font-size: 22px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.15; color: var(--ink-headline); transition: color 240ms var(--ease-out); }
   .jw-item.active .jw-company { color: #12141F; }
+  .jw-label:focus-visible { outline: 2px solid #002FA7; outline-offset: 2px; }
+  @media (hover: hover) and (pointer: fine) { .jw-label:hover .jw-company { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; text-decoration-color: #002FA7; } }
   /* make room: the timeline column steps right of the wheel */
   .journey-timeline { margin-left: calc(var(--jw-r) + 40px) !important; margin-right: 24px !important; max-width: 760px !important; }
 }

@@ -5,8 +5,8 @@ export interface WheelItem { period: string; company: string }
 // Time wheel for the Journey page: a light-blue half circle fixed to the left edge.
 // Scrolling turns it; the role whose row sits at the reading line comes to rest at 3 o'clock.
 // The scroll position is written straight to CSS variables (no re-render), like the Work card circle.
-// It repeats what the timeline rows already say, so it is hidden from assistive tech.
-export default function JourneyWheel({ items }: { items: WheelItem[] }) {
+// The labels are buttons: each one scrolls its role's title to the middle of the screen.
+export default function JourneyWheel({ items, label }: { items: WheelItem[]; label: string }) {
   const root = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -40,6 +40,12 @@ export default function JourneyWheel({ items }: { items: WheelItem[] }) {
         // perspective: the selected role keeps full size, neighbours shrink with distance
         n.style.setProperty('--s', Math.max(0.5, 1 - d * 0.26).toFixed(3))
         n.classList.toggle('active', d < 0.5)
+        const btn = n.querySelector<HTMLElement>('.jw-label')
+        if (btn) {
+          // faded-out labels leave the tab order and cannot be clicked
+          btn.style.visibility = d >= 2.5 ? 'hidden' : 'visible'
+          if (d < 0.5) btn.setAttribute('aria-current', 'step'); else btn.removeAttribute('aria-current')
+        }
       })
       const last = list[list.length - 1].getBoundingClientRect()
       // the labels are there from the start (a preview of the dates and places to come); the ring and dots arrive as the page heading leaves
@@ -48,6 +54,7 @@ export default function JourneyWheel({ items }: { items: WheelItem[] }) {
       const vEnd = Math.min(1, Math.max(0, (last.bottom - vh * 0.15) / (vh * 0.15)))
       el.style.setProperty('--jw-v', vTop.toFixed(3))
       el.style.setProperty('--jw-e', vEnd.toFixed(3))
+      el.style.visibility = vEnd <= 0 ? 'hidden' : 'visible'
     }
     // give the first and last title room to reach the middle of the screen, so the dot is on line at both ends
     const layout = () => {
@@ -74,20 +81,29 @@ export default function JourneyWheel({ items }: { items: WheelItem[] }) {
     return () => { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', layout); if (raf) cancelAnimationFrame(raf) }
   }, [items])
 
+  const goTo = (i: number) => {
+    const h = document.querySelectorAll<HTMLElement>('[data-role-row] h3')[i]
+    if (!h) return
+    const b = h.getBoundingClientRect()
+    const y = b.top + window.scrollY + b.height / 2 - window.innerHeight * 0.5
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    window.scrollTo({ top: Math.max(0, y), behavior: reduce ? 'auto' : 'smooth' })
+  }
+
   return (
-    <div ref={root} className="jw" aria-hidden="true">
+    <nav ref={root} className="jw" aria-label={label}>
       <div className="jw-disc">
         <div className="jw-ticks" />
       </div>
       {items.map((it, i) => (
         <div key={i} className="jw-item" style={{ ['--i' as string]: i }}>
-          <span className="jw-dot" />
-          <div className="jw-label">
+          <span className="jw-dot" aria-hidden="true" />
+          <button type="button" className="jw-label" onClick={() => goTo(i)}>
             <span className="jw-period">{it.period}</span>
             <span className="jw-company">{it.company}</span>
-          </div>
+          </button>
         </div>
       ))}
-    </div>
+    </nav>
   )
 }

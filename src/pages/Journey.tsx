@@ -107,7 +107,7 @@ export default function Journey() {
         </div>
       </div>
 
-      <JourneyWheel items={t.roles.map(r => ({ period: r.period, company: r.company }))} />
+      <JourneyWheel label={lang === 'pt' ? 'Percurso profissional' : 'Career timeline'} items={t.roles.map(r => ({ period: r.period, company: r.company }))} />
 
       {/* TIMELINE */}
       <div className="journey-timeline" style={{ position: 'relative', padding: '0 32px', paddingTop: 'var(--tl-pt, 40px)', paddingBottom: 'var(--tl-pb, 140px)', maxWidth: 1200, margin: '0 auto' }}>
