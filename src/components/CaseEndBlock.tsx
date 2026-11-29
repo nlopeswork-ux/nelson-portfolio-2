@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import ChevronRight from './ChevronRight'
 import { useLanguage } from '../i18n/LanguageContext'
-import { useMemo } from 'react'
+import { useEffect, useMemo, useRef } from 'react'
 import { randomCases } from './relatedCases'
 
 const copy = {
@@ -34,8 +34,28 @@ export default function CaseEndBlock({ slug = '', withCta = true }: { slug?: str
   const t = copy[lang]
   // random but stable for this page view; not the pair shown in the previous closing block
   const cases = useMemo(() => randomCases(slug, 2), [slug])
+  const block = useRef<HTMLElement>(null)
+
+  // The sun rises from the bottom edge once the block's bottom edge appears on screen (same as the homepage Work card).
+  useEffect(() => {
+    const el = block.current
+    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    let raf = 0
+    const update = () => {
+      raf = 0
+      const vh = window.innerHeight
+      const p = Math.min(1, Math.max(0, (vh - el.getBoundingClientRect().bottom) / (vh * 0.4)))
+      el.style.setProperty('--orb-p', p.toFixed(3))
+    }
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update) }
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); if (raf) cancelAnimationFrame(raf) }
+  }, [])
+
   return (
-    <section className="ceb">
+    <section className="ceb" ref={block}>
       <span className="ceb-circle" aria-hidden="true" />
       <div className="ceb-copy">
         <h2 className="ceb-title">{withCta ? t.ctaTitle : t.workTitle}</h2>
