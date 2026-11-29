@@ -1003,13 +1003,17 @@ input::placeholder { color: #6B7086; }
 }
 
 /* ── Language toggle (two languages: both always visible) ── */
-.lang-toggle { display: inline-flex; gap: 2px; padding: 0 0 4px; background: transparent; border-bottom: 2px solid #F2F6FF; }
-.lang-toggle-btn { position: relative; border: 0; background: transparent; cursor: pointer; padding: 5px 11px; border-radius: 999px; font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.04em; color: #4A4F63; transition: background-color 200ms var(--ease-out), color 200ms var(--ease-out), transform 120ms var(--ease-out); }
+.lang-toggle { display: inline-flex; padding: 0; border-radius: 999px; background: #FFFFFF; border: 1.5px solid #D6E0FA; }
+.lang-toggle-btn { position: relative; border: 0; background: transparent; cursor: pointer; padding: 4px 12px; border-radius: 999px; font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.04em; color: #4A4F63; transition: background-color 200ms var(--ease-out), color 200ms var(--ease-out), transform 120ms var(--ease-out); }
 .lang-toggle-btn.active { background: #F2F6FF; color: #12141F; font-weight: 700; }
 .lang-toggle-btn:active { transform: scale(0.97); }
-.lang-toggle-btn:focus-visible { outline: 2px solid #002FA7; outline-offset: 2px; }
+.lang-toggle-btn:not(.active):active { background: rgba(0, 47, 167, 0.14); color: var(--color-primary-active); }
+.lang-toggle-btn.active:active { background: #D3E0FF; }
+/* Focus ring sits inside the pill */
+.lang-toggle-btn:focus-visible { outline: 2px solid #002FA7; outline-offset: -3px; }
 @media (hover: hover) and (pointer: fine) {
-  .lang-toggle-btn:not(.active):hover { color: #002FA7; }
+  .lang-toggle-btn:not(.active):hover { background: rgba(0, 47, 167, 0.08); color: var(--color-primary-hover); }
+  .lang-toggle-btn.active:hover { background: #E3ECFF; }
 }
 @media (pointer: coarse) { .lang-toggle-btn::after { content: ''; position: absolute; inset: -6px -2px; } }
 @media (prefers-reduced-motion: reduce) { .lang-toggle-btn { transition: none; } }
@@ -1024,6 +1028,24 @@ input::placeholder { color: #6B7086; }
   transition: background-color var(--transition-fast), color var(--transition-fast);
 }
 .nav-burger { display: none; }
+
+/* Mobile menu: same states as the desktop links (hover, pressed, selected, keyboard focus) */
+.nav-dropdown a { transition: background-color var(--transition-fast), color var(--transition-fast), transform 120ms var(--ease-out); }
+.nav-dropdown a:active { transform: scale(0.98); }
+.nav-dropdown a:focus-visible { outline: 2px solid #002FA7; outline-offset: -2px; }
+@media (hover: hover) and (pointer: fine) {
+  .nav-dropdown a:not([aria-current]):hover { background: rgba(0,47,167,0.08) !important; color: var(--color-primary-hover) !important; }
+  .nav-dropdown a[aria-current]:hover { background: #E3ECFF !important; }
+}
+.nav-dropdown a:not([aria-current]):active { background: rgba(0,47,167,0.14) !important; color: var(--color-primary-active) !important; }
+.nav-dropdown a[aria-current]:active { background: #D3E0FF !important; }
+/* Burger: round control with a 44px hit area, same hover/pressed tints as the links */
+.nav-burger { border-radius: 50%; position: relative; transition: background-color var(--transition-fast), transform 120ms var(--ease-out); }
+.nav-burger::after { content: ''; position: absolute; inset: -4px; border-radius: 50%; }
+.nav-burger:active { background: rgba(0,47,167,0.14) !important; transform: scale(0.97); }
+.nav-burger:focus-visible { outline: 2px solid #002FA7; outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) { .nav-burger:hover { background: rgba(0,47,167,0.08) !important; } }
+@media (prefers-reduced-motion: reduce) { .nav-dropdown a, .nav-burger { transition: none; } }
 .nav-dropdown { display: none; }
 
 @media (max-width: 640px) {
