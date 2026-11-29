@@ -75,7 +75,7 @@ const copy = {
       { to: '/work/intelliforge', image: intelliforgeImg, category: 'Financial Services', name: 'IntelliForge SR2R', desc: 'The process followed on this engagement is the one the plugin formalises: brief first, visible assumptions, human checkpoints.' },
       { to: '/work/design-system', image: dsImg, category: 'Internal Platform', name: 'Internal Design System', desc: 'The base of UI structure. The plugin builds screens from this system\'s tokens and component specs instead of from guesses.' },
     ],
-    usedCta: 'Read the full case study',
+    usedCta: 'Read the case study',
     statusTitle: 'Where it stands',
     status: [
       'The repository is private for now. I am testing the plugin on real work, including this portfolio page, and refining it before it goes public.',
@@ -154,7 +154,7 @@ const copy = {
       { to: '/work/intelliforge', image: intelliforgeImg, category: 'Serviços Financeiros', name: 'IntelliForge SR2R', desc: 'O processo seguido neste projeto é o que o plugin formaliza: brief primeiro, pressupostos visíveis, checkpoints humanos.' },
       { to: '/work/design-system', image: dsImg, category: 'Plataforma Interna', name: 'Design System Interno', desc: 'A base de estrutura de UI. O plugin constrói ecrãs a partir dos tokens e das especificações de componentes deste sistema, em vez de suposições.' },
     ],
-    usedCta: 'Ver o caso completo',
+    usedCta: 'Ver caso de estudo',
     statusTitle: 'Em que ponto está',
     status: [
       'O repositório é privado por agora. Estou a testar o plugin em trabalho real, incluindo esta página do portfólio, e a refiná-lo antes de o tornar público.',

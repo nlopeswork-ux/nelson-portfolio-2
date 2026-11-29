@@ -11,15 +11,15 @@ const copy = {
     ctaButton: 'Get in touch',
     workTitle: "While you're here",
     workSub: 'Two case studies worth a look.',
-    allWork: 'See all work',
+    allWork: 'See all case studies',
   },
   pt: {
-    ctaTitle: 'Tens uma decisão difícil pela frente? Vamos desenhá-la juntos.',
-    ctaSub: 'Em Lisboa, a trabalhar com equipas em qualquer lugar.',
+    ctaTitle: 'Há uma decisão difícil pela frente? Vamos desenhá-la em conjunto.',
+    ctaSub: 'Baseado em Lisboa, a trabalhar com equipas de qualquer parte do mundo.',
     ctaButton: 'Contactar',
-    workTitle: 'Já que estás aqui',
-    workSub: 'Dois casos que vale a pena ver.',
-    allWork: 'Ver todo o trabalho',
+    workTitle: 'Já agora',
+    workSub: 'Dois casos de estudo que vale a pena ver.',
+    allWork: 'Ver todos os projetos',
   },
 }
 

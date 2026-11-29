@@ -195,7 +195,7 @@ const copy = {
       { kpi: 'Marginal cost of 1,800 new franchises', baseline: '≈ 10× headcount', result: 'Near-zero — same system, new config' },
     ],
     quote: 'The confidence scoring changed how fast the team could move — cases that sat in review for a day now clear in minutes.',
-    quoteAttrib: '— Head of Delivery, the client',
+    quoteAttrib: '— Head of Delivery, client side',
     nextTitle: "What's next",
     next: [
       'Phase 2 replaces the synthetic dataset with a live Business Central connection and adds persistent storage, authentication, and role-based access control — the test architecture was written to be data-source-agnostic, making this a configuration change, not a rewrite.',
@@ -305,7 +305,7 @@ const copy = {
       {
         title: 'Estimador de Custo de Inação — Fora do Briefing Original',
         rejected: null as string | null,
-        shipped: 'Surgiu das entrevistas ao Account Partner: os partners precisavam de explicar não só o que era um lançamento, mas o custo financeiro de não o lançar — hoje, não eventualmente. Uma calculadora determinística e auditável — valor do lançamento, atraso em dias, custo de capital — tornou-se a oitava capacidade de decisão do sistema, hoje uma primitiva reutilizável da plataforma.',
+        shipped: 'Surgiu das entrevistas ao Account Partner: os partners precisavam de explicar não só o que era um lançamento, mas o custo financeiro de não o lançar — hoje, não mais tarde. Uma calculadora determinística e auditável — valor do lançamento, atraso em dias, custo de capital — tornou-se a oitava capacidade de decisão do sistema, hoje uma primitiva reutilizável da plataforma.',
         result: null as string | null,
       },
       {
@@ -358,8 +358,8 @@ const copy = {
       { kpi: 'Tempo de resposta a alteração de política', baseline: 'Deployment de engenharia', result: 'YAML editável pelo partner, sem deployment' },
       { kpi: 'Custo marginal de 1.800 novos concessionários', baseline: '≈ 10× o número de pessoas', result: 'Quase zero — mesmo sistema, nova configuração' },
     ],
-    quote: 'A pontuação de confiança mudou a velocidade a que a equipa conseguia avançar — casos que ficavam um dia em revisão agora ficam concluídos em minutos.',
-    quoteAttrib: '— Head of Delivery do cliente',
+    quote: 'A pontuação de confiança mudou o ritmo da equipa: casos que ficavam um dia inteiro em revisão resolvem-se agora em minutos.',
+    quoteAttrib: '— Head of Delivery, cliente',
     nextTitle: 'O que vem a seguir',
     next: [
       'A Fase 2 substitui o conjunto de dados sintéticos por uma ligação ao vivo ao Business Central e acrescenta armazenamento persistente, autenticação e controlo de acesso baseado em papéis — a arquitetura de testes foi escrita para ser agnóstica à fonte de dados, tornando isto uma mudança de configuração, não uma reescrita.',

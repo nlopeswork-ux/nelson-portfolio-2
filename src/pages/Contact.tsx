@@ -18,15 +18,15 @@ const copy = {
     footerNote: 'Based in Lisbon, working with teams anywhere.',
   },
   pt: {
-    title: 'Conta-me que decisão precisas de acertar',
-    subtitle: 'Sem formulários. Escolhe o canal que te der mais jeito.',
+    title: 'Que decisão está por acertar?',
+    subtitle: 'Sem formulários: basta escolher o canal mais prático.',
     emailLabel: 'Email',
-    emailNote: 'Ideal para briefings de projeto e perguntas.',
+    emailNote: 'Ideal para briefings de projeto e dúvidas.',
     emailCta: 'Enviar email',
     linkedinCta: 'Abrir LinkedIn',
     linkedinLabel: 'LinkedIn',
-    linkedinNote: 'Ideal para networking e apresentações.',
-    footerNote: 'Em Lisboa, a trabalhar com equipas em qualquer lugar.',
+    linkedinNote: 'Ideal para networking e novos contactos.',
+    footerNote: 'Baseado em Lisboa, a trabalhar com equipas de qualquer parte do mundo.',
   },
 }
 

@@ -371,7 +371,7 @@ const copy = {
       { value: '82%', label: 'redução no volume de chamadas de suporte' },
       { value: '142', label: 'componentes do DLS entregues em produção' },
     ],
-    quote3: '"O que antes levava um ciclo de auditoria completo a rastrear, agora conseguimos percorrer numa única reunião."',
+    quote3: '"O que antes exigia um ciclo de auditoria inteiro para rastrear, agora revemos numa única reunião."',
     quote3Attr: '— Engagement Lead, KPMG',
   },
 }

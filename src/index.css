@@ -1003,9 +1003,9 @@ input::placeholder { color: #6B7086; }
 }
 
 /* ── Language toggle (two languages: both always visible) ── */
-.lang-toggle { display: inline-flex; padding: 3px; border-radius: 999px; background: #F2F6FF; }
+.lang-toggle { display: inline-flex; gap: 2px; padding: 0 0 4px; background: transparent; border-bottom: 2px solid #F2F6FF; }
 .lang-toggle-btn { position: relative; border: 0; background: transparent; cursor: pointer; padding: 5px 11px; border-radius: 999px; font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.04em; color: #4A4F63; transition: background-color 200ms var(--ease-out), color 200ms var(--ease-out), transform 120ms var(--ease-out); }
-.lang-toggle-btn.active { background: #002FA7; color: #FFFFFF; }
+.lang-toggle-btn.active { background: #F2F6FF; color: #12141F; font-weight: 700; }
 .lang-toggle-btn:active { transform: scale(0.97); }
 .lang-toggle-btn:focus-visible { outline: 2px solid #002FA7; outline-offset: 2px; }
 @media (hover: hover) and (pointer: fine) {
