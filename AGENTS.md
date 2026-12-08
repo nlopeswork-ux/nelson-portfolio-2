@@ -140,7 +140,7 @@ Sober, with a few relaxed touches. **Blue is the voice** (rigor, structure, acti
 - Hover effects (anything that moves, shadows or recolours) live inside `@media (hover: hover) and (pointer: fine)`. Rules that also style `:focus-visible` stay outside so keyboard users keep the feedback; keep the hover half of those in the media query.
 - No heading weight above 800 (no 900) anywhere, CSS or inline.
 - Always honour `prefers-reduced-motion`: keep fades, drop movement.
-- Marquees and loops pause on hover and in reduced motion. At most one continuous animation per viewport.
+- Marquees and loops pause on hover and in reduced motion (the hero showreel is the exception on hover: it never pauses on hover, only through its pause button where it has one). At most one continuous animation per viewport.
 - Hero entrance: 'the dot opens the work'. A lilac seed (--color-reveal) opens into a clip-path circle that reveals the showreel with a 2px lilac ring on its edge; the H1 lines rise from masks; the orange TitleStop lands last. ≈1.3 s, every load, text never hidden. On scroll the showreel recedes to 0.9. Reduced motion: fades only. No loading screens, logo intros or fullscreen takeovers.
 
 ### Carousels and steppers
