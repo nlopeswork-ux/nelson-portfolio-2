@@ -79,7 +79,6 @@ const copy = {
 export default function Portfolio() {
   const { lang } = useLanguage()
   const t = copy[lang as Lang]
-  const rows = useFadeIn()
   const contact = useFadeIn()
   // EN and PT build the title differently, so a language switch remounts the highlight and the stop:
   // once the entrance is over they must not play again.
@@ -129,7 +128,8 @@ export default function Portfolio() {
       </div>
 
       {/* WORK / JOURNEY / ABOUT showcase */}
-      <div ref={rows.ref} style={rows.style}>
+      {/* No fade here: the top of the cards, peeking under the hero, is the cue to scroll */}
+      <div>
         <HomeShowcase
           items={t.rows}
           featured={{ to: '/work/intelliforge', label: t.featuredLabel, title: t.featuredTitle, desc: t.featuredDesc, img: intelliforgeImg, alt: 'IntelliForge SR2R desktop preview' }}
