@@ -81,6 +81,13 @@ export default function Portfolio() {
   const t = copy[lang as Lang]
   const rows = useFadeIn()
   const contact = useFadeIn()
+  // EN and PT build the title differently, so a language switch remounts the highlight and the stop:
+  // once the entrance is over they must not play again.
+  const [entered, setEntered] = useState(false)
+  useEffect(() => {
+    const timer = window.setTimeout(() => setEntered(true), 1400)
+    return () => clearTimeout(timer)
+  }, [])
 
   return (
     <div style={{ position: 'relative', overflow: 'hidden', background: '#FFFFFF', minHeight: '100vh' }}>
@@ -93,16 +100,20 @@ export default function Portfolio() {
 
         <div className="hv1-hero-grid">
         <div className="hv1-hero-copy">
-          <div className="hero-reveal" style={{ transitionDelay: '0ms', fontSize: 13, fontWeight: 600, letterSpacing: '0.06em', lineHeight: 1.5, textWrap: 'balance', textTransform: 'uppercase', color: '#001A5C', marginBottom: 24 }}>{t.role}</div>
-          <h1 className="hero-reveal" style={{ transitionDelay: '60ms', textWrap: 'balance', fontSize: lang === 'pt' ? 'clamp(30px,3.6vw,50px)' : 'clamp(30px,4vw,56px)', lineHeight: 1.06, fontWeight: 900, letterSpacing: '-0.04em', color: 'var(--ink-headline)', margin: '0 0 28px' }}>
-            {t.titleLine1}{' '}{t.titleLine2Pre}{t.titleLine2Post
-              ? <><span style={{ whiteSpace: 'nowrap' }}><span className="hero-highlight">{t.titleLine2Highlight}</span></span>{' '}<span style={{ whiteSpace: 'nowrap' }}>{t.titleLine2Post.trim()}<TitleStop /></span></>
-              : <span style={{ whiteSpace: 'nowrap' }}><span className="hero-highlight">{t.titleLine2Highlight}</span><TitleStop /></span>}
+          <div className="hero-rise" style={{ fontSize: 13, fontWeight: 600, letterSpacing: '0.06em', lineHeight: 1.5, textWrap: 'balance', textTransform: 'uppercase', color: '#001A5C', marginBottom: 24 }}>{t.role}</div>
+          {/* Each line group rises from its own mask; the orange stop lands last (see "Hero entrance" in index.css) */}
+          <h1 className={entered ? 'hero-title hero-title--done' : 'hero-title'} style={{ textWrap: 'balance', fontSize: lang === 'pt' ? 'clamp(30px,3.6vw,50px)' : 'clamp(30px,4vw,51px)', lineHeight: 1.06, color: 'var(--ink-headline)', margin: '0 0 28px' }}>
+            <span className="hero-line"><span className="hero-line-in">{t.titleLine1}</span></span>{' '}
+            <span className="hero-line"><span className="hero-line-in">
+              {t.titleLine2Pre}{t.titleLine2Post
+                ? <><span style={{ whiteSpace: 'nowrap' }}><span className="hero-highlight">{t.titleLine2Highlight}</span></span>{' '}<span style={{ whiteSpace: 'nowrap' }}>{t.titleLine2Post.trim()}<TitleStop /></span></>
+                : <span style={{ whiteSpace: 'nowrap' }}><span className="hero-highlight">{t.titleLine2Highlight}</span><TitleStop /></span>}
+            </span></span>
           </h1>
-          <p className="hero-reveal" style={{ transitionDelay: '120ms', fontSize: 'clamp(16px, 2vw, 20px)', lineHeight: 1.6, fontWeight: 400, color: '#5A5F73', maxWidth: 520, margin: '0 0 36px' }}>
+          <p className="hero-rise" style={{ animationDelay: '260ms', fontSize: 'clamp(16px, 2vw, 20px)', lineHeight: 1.6, fontWeight: 400, color: '#5A5F73', maxWidth: 520, margin: '0 0 36px' }}>
             {t.subtitle}
           </p>
-          <div className="hero-reveal hv1-hero-actions" style={{ transitionDelay: '180ms' }}>
+          <div className="hero-rise hv1-hero-actions" style={{ animationDelay: '340ms' }}>
             <Link to="/work" className="primary-btn">
               {t.viewWork}<ChevronRight />
             </Link>
@@ -111,8 +122,8 @@ export default function Portfolio() {
             </Link>
           </div>
         </div>
-        <div className="hero-reveal hv1-hero-media" style={{ transitionDelay: '240ms' }}>
-          <HeroShowreel label={t.showreelLabel} />
+        <div className="hv1-hero-media">
+          <HeroShowreel reveal label={t.showreelLabel} />
         </div>
         </div>
       </div>

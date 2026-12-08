@@ -56,6 +56,7 @@ Sober, with a few relaxed touches. **Blue is the voice** (rigor, structure, acti
   3. One graphic accent per hero-level card (the Work card circle, the closing-block circle) and one dot on the **outcome** metric of each case header (never a scope figure). The end-of-title dot and the About brush dot follow "Brand semantics (Thread & Dot)" below. There is no floating hero dot, no leading title dot and no dots on the philosophy list.
   4. Tiny moments of voice: the footer line and the 404 dot.
 - **Text contrast (WCAG AA, 4.5:1):** the lightest grey allowed for text is `#6B7086` (4.9:1 on white). Never use `#7A7F94`, `#8A8FA3` or `#A0A4B8` for text. Checked pairs: `#4A4F63`, `#5A5F73` on white, `#F2F6FF` and the quiet tint; `--color-index` on white and tints (6.9 to 7.5); `#8FAEFF` and `#C7D4FF` on `#12141F`; white on `#002FA7`.
+- `--color-reveal #C7D4FF` is **decorative only** (never text) and is used only by the hero reveal (seed and ring).
 - Semantic colours stay semantic: red = rejected/critical, green = shipped/positive.
 - **Index numbers (01, 02…)** use `--color-index` (`#46537F`, a desaturated slate blue, 7.5:1 on white) so they read as labels, never as actions. Numbers appear at **one level only**: the section (case-study sections and stepper steps). Never number items inside a numbered section (rows, decisions, modules, deliverables): two levels of 01, 02 read as a sequence and confuse. Outputs/deliverables are never numbered. Use the `.idx` class for inline numbers before titles. Cards that are not ordered (Contact) show an icon instead of a number.
 - Pull quotes: one large blue opening glyph centred above the quote, in `--font-display` 700 (not italic, no Georgia anywhere), no extra quote marks around the text.
@@ -115,7 +116,7 @@ Sober, with a few relaxed touches. **Blue is the voice** (rigor, structure, acti
 - Round controls keep a 44px hit area (invisible padding) even when drawn at 36px.
 - Case studies and the Contact page end with `CaseEndBlock`: the homepage Work card treatment, horizontal, with two `.related-card`s stacked one above the other in a column capped at 400px (480px when the block is single column), so a long title wraps to two lines instead of stretching the card (the Contact page uses the full page width for the block itself) (the same `.related-card` used in the sidebar of the ERA and EDP pages). It replaces "next case" and "back to work" text links. The two cases are **random** (`randomCases`): never the current case and never the pair shown in the previous closing block, so no case is always promoted. Do not hard-code which cases appear.
 
-- **Work card circle:** the orange circle rises from the bottom edge once the card's bottom edge appears on screen (progress is measured from the card's bottom, not its top) and stops at its resting height (`--orb-p`, set from scroll, no re-render). It is the only scroll-linked effect on the homepage; with reduced motion it sits at rest.
+- **Work card circle:** the orange circle rises from the bottom edge once the card's bottom edge appears on screen (progress is measured from the card's bottom, not its top) and stops at its resting height (`--orb-p`, set from scroll, no re-render). Apart from the hero showreel receding (see Motion), it is the only scroll-linked effect on the homepage; with reduced motion it sits at rest.
 - **Home Work card:** the card as a whole opens `/work` ("See the work" is the stretched link). The image and the "Featured: IntelliForge SR2R" link open the featured case, and they answer each other on hover (image zooms, link underlines). Labels stay short enough for one line on a 375px screen in EN and PT ("Featured: …" / "Em destaque: …").
 
 ### Buttons and links (reuse, never invent)
@@ -132,7 +133,7 @@ Sober, with a few relaxed touches. **Blue is the voice** (rigor, structure, acti
 - Vertical rhythm between sections uses `--section-gap`; give a section extra room before the contact block rather than shrinking it.
 
 ### Motion (Emil Kowalski principles)
-- Easing: `--ease-out` for anything that enters or responds; `--ease-out-back` only for the orange touches. Never `ease` by default.
+- Easing: `--ease-out` for anything that enters or responds; `--ease-out-back` only for the orange touches (and the hero's lilac seed). Never `ease` by default.
 - Durations: UI feedback under 300 ms, reveals 380–420 ms, no `transition: all`; animate `transform` and `opacity`.
 - Pressed state: `:active { transform: scale(0.97) }` on buttons (120 ms).
 - Never animate from `scale(0)`; stagger steps are 30–80 ms.
@@ -140,6 +141,7 @@ Sober, with a few relaxed touches. **Blue is the voice** (rigor, structure, acti
 - No heading weight above 800 (no 900) anywhere, CSS or inline.
 - Always honour `prefers-reduced-motion`: keep fades, drop movement.
 - Marquees and loops pause on hover and in reduced motion. At most one continuous animation per viewport.
+- Hero entrance: 'the dot opens the work'. A lilac seed (--color-reveal) opens into a clip-path circle that reveals the showreel with a 2px lilac ring on its edge; the H1 lines rise from masks; the orange TitleStop lands last. ≈1.3 s, every load, text never hidden. On scroll the showreel recedes to 0.9. Reduced motion: fades only. No loading screens, logo intros or fullscreen takeovers.
 
 ### Carousels and steppers
 - Every carousel supports the **swipe gesture** (touch) and horizontal trackpad scroll, as well as arrows and dots. Use `useSwipe` from `src/components/useSwipe.ts` and spread it on the viewport; it also adds `.swipe-x` (`touch-action: pan-y`).

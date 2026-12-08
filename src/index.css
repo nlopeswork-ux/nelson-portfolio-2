@@ -17,6 +17,7 @@
   /* Index numbers (01, 02…): a desaturated slate blue so they read as labels, not actions (7.5:1 on white, AAA) */
   --color-index: #46537F;
   --color-thread: #E2E8FB; /* the lilac thread: path, process, selection (the logo's pill) */
+  --color-reveal: #C7D4FF; /* lilac reveal: the seed and ring that open the work */
   --color-accent: #FF6F00;
   --color-accent-icon: #E65F00;
   --color-accent-text: #C2410C;
@@ -1485,6 +1486,53 @@ html { scrollbar-gutter: stable; }
   .hv1-hero-actions { margin-bottom: 0; }
   .hv1-hero-copy { position: relative; z-index: 1; }
   .hv1-hero-media { margin: 20px 0 -64px; }
+}
+
+/* ── Hero entrance: "the dot opens the work" (≈1.3 s, every load) ──
+   Title lines rise from masks, a lilac seed opens a clip circle over the showreel with a 2px ring on
+   its edge, and the orange title stop lands last. */
+.hero-title { display: flex; flex-direction: column; } /* flex: the mask margins must not collapse */
+/* The padding gives descenders, accents and the highlight's side bleed room inside the mask. */
+.hero-line { display: block; overflow: hidden; padding: 0.06em 0.1em 0.14em; margin: -0.06em -0.1em -0.14em; }
+.hero-line-in { display: block; }
+.showreel { position: relative; width: 100%; height: 100%; }
+.showreel-clip { width: 100%; height: 100%; }
+.showreel--reveal .showreel-clip { overflow: hidden; }
+.showreel-fx { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.showreel-ring, .showreel-seed { position: absolute; left: 50%; top: 50%; border-radius: 50%; opacity: 0; transform: translate(-50%, -50%); }
+.showreel-ring { width: 20px; height: 20px; border: 2px solid var(--color-reveal); }
+.showreel-seed { width: 18px; height: 18px; background: var(--color-reveal); }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-rise { animation: heroRise 400ms var(--ease-out) backwards; }
+  .hero-line-in { animation: heroLine 420ms var(--ease-out) backwards; }
+  .hero-line + .hero-line .hero-line-in { animation-delay: 60ms; }
+  .hero-line .hero-highlight::after { transform-origin: left; animation: heroDraw 500ms var(--ease-out) 380ms backwards; }
+  .hero-line .title-stop { animation: heroStop 360ms var(--ease-out-back) 980ms backwards; }
+  .hero-title--done .hero-line .hero-highlight::after, .hero-title--done .hero-line .title-stop { animation: none; }
+  .showreel--reveal .showreel-clip { animation: heroOpen 650ms var(--ease-in-out) 300ms backwards; }
+  .showreel--reveal video { animation: heroSettle 1100ms var(--ease-out) 300ms backwards; }
+  .showreel-ring { animation: heroRingGrow 650ms var(--ease-in-out) 300ms, heroRingFade 650ms linear 300ms; }
+  .showreel-seed { animation: heroSeed 700ms 150ms; }
+  .showreel--reveal .showreel-toggle { animation: heroFade 300ms var(--ease-out) 950ms backwards; }
+}
+/* Reduced motion: fades only. "running" overrides the global pause of animations above. */
+@media (prefers-reduced-motion: reduce) {
+  .hero-rise, .hero-line-in, .showreel--reveal { animation: heroFade 400ms var(--ease-out) backwards; animation-play-state: running !important; }
+  .showreel-fx { display: none; }
+}
+@keyframes heroFade { from { opacity: 0; } }
+@keyframes heroRise { from { opacity: 0; transform: translateY(8px); } }
+@keyframes heroLine { from { transform: translateY(calc(105% + 0.14em)); } }
+@keyframes heroDraw { from { transform: scaleX(0); } }
+@keyframes heroStop { from { opacity: 0; transform: scale(0.4); } }
+@keyframes heroOpen { from { clip-path: circle(0% at 50% 50%); } to { clip-path: circle(72% at 50% 50%); } }
+@keyframes heroSettle { from { transform: scale(1.06); } }
+@keyframes heroRingGrow { from { width: 20px; height: 20px; } to { width: var(--reveal-d, 100%); height: var(--reveal-d, 100%); } }
+@keyframes heroRingFade { 0% { opacity: 1; } 55% { opacity: 0.85; } 90%, 100% { opacity: 0; } }
+@keyframes heroSeed {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.4); animation-timing-function: var(--ease-out-back); }
+  35% { opacity: 1; transform: translate(-50%, -50%) scale(1); animation-timing-function: var(--ease-out); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(2.2); }
 }
 
 /* Homepage v1: Work / Journey / About as three tall cards, same surface as the Work page case cards */
