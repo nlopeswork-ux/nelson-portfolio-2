@@ -1858,7 +1858,7 @@ html { scrollbar-gutter: stable; }
 .journey-timeline { position: relative; z-index: 1; }
 
 /* everything on the Journey page paints above the time wheel (heading, timeline, footer) */
-.journey-page > *:not(.jw) { position: relative; z-index: 1; }
+.journey-page > *:not(.jw):not(.site-nav) { position: relative; z-index: 1; }
 
 /* wide screens: the page heading starts on the same line as the active date on the wheel (label sits at 0.32 of the radius) */
 @media (min-width: 1100px) {
