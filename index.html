@@ -6,6 +6,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Nelson Lopes | Lead Product Designer</title>
     <link rel="icon" type="image/svg+xml" href="/logo-nl.svg" />
+    <!-- Fonts load without blocking: an @import in the CSS held back the whole app until Google answered. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@700;800&display=swap" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@700;800&display=swap" /></noscript>
+    <!-- The hero poster is fetched with the app, not after it renders. -->
+    <link rel="preload" as="image" href="/src/imports/hero-showreel-poster.jpg" fetchpriority="high" />
     <!-- figma:head-end -->
   </head>
   <body>

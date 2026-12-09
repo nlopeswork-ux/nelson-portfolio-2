@@ -92,7 +92,13 @@ export default function Nav() {
           side groups' widths never push it off-center) | language + burger */}
       <div style={{ position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <Link to="/" className="logo-link" aria-label="Nelson Lopes" style={{ display: 'inline-flex', alignItems: 'center', textDecoration: 'none', flexShrink: 0 }}>
-          <img src={`${import.meta.env.BASE_URL}logo-nl.svg`} alt="" style={{ display: 'block', height: 24, width: 'auto' }} />
+          {/* Inline (same drawing as public/logo-nl.svg) so the logo arrives with the menu, not after a request */}
+          <svg viewBox="0 8 76 52.0781" width={35} height={24} fill="none" aria-hidden="true" style={{ display: 'block' }}>
+            <path d="M0 50.0781C0 44.5553 4.47715 40.0781 10 40.0781H66C71.5228 40.0781 76 44.5553 76 50.0781C76 55.601 71.5228 60.0781 66 60.0781H10C4.47715 60.0781 0 55.601 0 50.0781Z" fill="#E8ECFA" />
+            <path d="M27.7682 21.3752C30.7272 21.3752 33.031 22.2837 34.6795 24.1009C36.3281 25.8758 37.1524 28.348 37.1524 31.5175V55.9858H28.1487V33.0388C28.1487 31.2216 27.8316 29.9539 27.1976 29.2354C26.6058 28.4748 25.697 28.0944 24.4711 28.0944C23.203 28.0944 22.0405 28.4959 20.9838 29.2988C19.9693 30.0595 18.9759 31.2216 18.0037 32.7853V55.9858H9V22.3894H16.799L17.4964 26.6365C18.8914 24.9038 20.4131 23.5938 22.0617 22.7063C23.7525 21.8189 25.6547 21.3752 27.7682 21.3752Z" fill="#002FA7" />
+            <path d="M50.9179 57C48.1703 57 46.0357 56.2182 44.5139 54.6546C42.9922 53.0487 42.2313 50.7878 42.2313 47.8719V9.01423L51.235 8V47.6184C51.235 49.0975 51.8479 49.837 53.0738 49.837C53.7501 49.837 54.3419 49.7102 54.8491 49.4567L56.6879 55.859C54.9548 56.6197 53.0315 57 50.9179 57Z" fill="#002FA7" />
+            <path d="M71.1463 50.2752C71.1463 53.1926 68.7807 55.5576 65.8625 55.5576C62.9443 55.5576 60.5786 53.1926 60.5786 50.2752C60.5786 47.3577 62.9443 44.9927 65.8625 44.9927C68.7807 44.9927 71.1463 47.3577 71.1463 50.2752Z" fill="#FF6F00" />
+          </svg>
         </Link>
 
         <nav className="nav-links" style={{ position: 'absolute', left: '50%', top: '50%', transform: 'translate(-50%, -50%)', alignItems: 'center' }}>
