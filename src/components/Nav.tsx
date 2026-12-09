@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { useLanguage, type Lang } from '../i18n/LanguageContext'
 
@@ -48,6 +48,14 @@ export default function Nav() {
   const { pathname } = useLocation()
   const { lang } = useLanguage()
   const [open, setOpen] = useState(false)
+  // Flat bar at the top of the page; floating card once the page scrolls.
+  const [scrolled, setScrolled] = useState(false)
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
   const links = linksByLang[lang]
 
   const isActive = (to: string) => {
@@ -75,18 +83,7 @@ export default function Nav() {
   }
 
   return (
-    <div style={{
-      position: 'fixed', top: 20, left: 20, right: 20,
-      maxWidth: 1200, margin: '0 auto', zIndex: 100,
-      padding: '14px 24px',
-      // Near-opaque instead of backdrop-filter: re-blurring whatever scrolls or
-      // hovers underneath the fixed bar was the source of the header flicker.
-      background: 'rgba(255,255,255,0.94)',
-      border: '1px solid rgba(20,30,60,0.12)',
-      borderRadius: 20,
-      boxShadow: '0 10px 30px rgba(20,30,60,0.14)',
-      transform: 'translateZ(0)',
-    }}>
+    <div className={`site-nav${scrolled ? ' is-scrolled' : ''}`}>
       {/* Top row: logo | desktop links (true center, absolutely positioned so the
           side groups' widths never push it off-center) | language + burger */}
       <div style={{ position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
