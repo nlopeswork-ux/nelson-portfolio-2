@@ -1019,23 +1019,21 @@ input::placeholder { color: #6B7086; }
 @media (pointer: coarse) { .lang-toggle-btn::after { content: ''; position: absolute; inset: -6px -2px; } }
 @media (prefers-reduced-motion: reduce) { .lang-toggle-btn { transition: none; } }
 
-/* Top menu: flat with a light bottom line at the top of the page, floating card after scroll.
+/* Top menu: floating card by default; on scroll it shrinks a little (dynamic-island effect).
    Near-opaque instead of backdrop-filter (re-blurring under a fixed bar caused flicker). */
 .site-nav {
-  position: fixed; top: 0; left: 0; right: 0; max-width: 100%; margin: 0 auto; z-index: 100;
-  padding: 14px max(24px, calc(50% - 576px));
+  position: fixed; top: 20px; left: 20px; right: 20px; max-width: 1200px; margin: 0 auto; z-index: 100;
+  padding: 14px 24px;
   background: rgba(255,255,255,0.94);
-  border: 1px solid transparent; border-bottom-color: rgba(18,20,31,0.12);
-  border-radius: 0; box-shadow: none;
-  transform: translateZ(0);
-  transition: top 360ms var(--ease-out), left 360ms var(--ease-out), right 360ms var(--ease-out), max-width 360ms var(--ease-out), padding 360ms var(--ease-out), border-radius 360ms var(--ease-out), box-shadow 360ms var(--ease-out), border-color 360ms var(--ease-out);
-}
-/* Dynamic-island effect: on scroll the bar detaches and shrinks to a narrower floating card. */
-.site-nav.is-scrolled {
-  top: 16px; left: 20px; right: 20px; max-width: 1040px;
-  padding: 12px 24px;
-  border-color: rgba(20,30,60,0.12);
+  border: 1px solid rgba(20,30,60,0.12);
   border-radius: 20px; box-shadow: 0 10px 30px rgba(20,30,60,0.14);
+  transform: translateZ(0);
+  transition: top 360ms var(--ease-out), max-width 360ms var(--ease-out), padding 360ms var(--ease-out), box-shadow 360ms var(--ease-out);
+}
+.site-nav.is-scrolled {
+  top: 12px; max-width: 1040px;
+  padding: 10px 22px;
+  box-shadow: 0 8px 24px rgba(20,30,60,0.12);
 }
 @media (prefers-reduced-motion: reduce) { .site-nav { transition: none; } }
 .nav-links { display: flex; gap: 4px; font-size: 14px; font-weight: 500; }
