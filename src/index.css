@@ -1022,16 +1022,18 @@ input::placeholder { color: #6B7086; }
 /* Top menu: flat with a light bottom line at the top of the page, floating card after scroll.
    Near-opaque instead of backdrop-filter (re-blurring under a fixed bar caused flicker). */
 .site-nav {
-  position: fixed; top: 0; left: 20px; right: 20px; max-width: 1200px; margin: 0 auto; z-index: 100;
-  padding: 14px 24px;
+  position: fixed; top: 0; left: 0; right: 0; max-width: 100%; margin: 0 auto; z-index: 100;
+  padding: 14px max(24px, calc(50% - 576px));
   background: rgba(255,255,255,0.94);
   border: 1px solid transparent; border-bottom-color: rgba(18,20,31,0.12);
   border-radius: 0; box-shadow: none;
   transform: translateZ(0);
-  transition: top 280ms var(--ease-out), border-radius 280ms var(--ease-out), box-shadow 280ms var(--ease-out), border-color 280ms var(--ease-out);
+  transition: top 360ms var(--ease-out), left 360ms var(--ease-out), right 360ms var(--ease-out), max-width 360ms var(--ease-out), padding 360ms var(--ease-out), border-radius 360ms var(--ease-out), box-shadow 360ms var(--ease-out), border-color 360ms var(--ease-out);
 }
+/* Dynamic-island effect: on scroll the bar detaches and shrinks to a narrower floating card. */
 .site-nav.is-scrolled {
-  top: 20px;
+  top: 16px; left: 20px; right: 20px; max-width: 1040px;
+  padding: 12px 24px;
   border-color: rgba(20,30,60,0.12);
   border-radius: 20px; box-shadow: 0 10px 30px rgba(20,30,60,0.14);
 }
