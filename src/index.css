@@ -1031,8 +1031,8 @@ input::placeholder { color: #6B7086; }
   transition: top 360ms var(--ease-out), max-width 360ms var(--ease-out), padding 360ms var(--ease-out), box-shadow 360ms var(--ease-out);
 }
 .site-nav.is-scrolled {
-  top: 12px; max-width: 1040px;
-  padding: 10px 22px;
+  top: 10px; max-width: 540px;
+  padding: 6px 16px;
   box-shadow: 0 8px 24px rgba(20,30,60,0.12);
 }
 @media (prefers-reduced-motion: reduce) { .site-nav { transition: none; } }
