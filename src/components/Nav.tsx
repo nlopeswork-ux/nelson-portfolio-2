@@ -53,9 +53,13 @@ export default function Nav() {
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8)
     onScroll()
+    // A page change scrolls to the top after this runs: read the position again two frames later,
+    // so a page opened from a scrolled one never keeps the shrunken menu.
+    let f2 = 0
+    const f1 = requestAnimationFrame(() => { f2 = requestAnimationFrame(onScroll) })
     window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
+    return () => { cancelAnimationFrame(f1); cancelAnimationFrame(f2); window.removeEventListener('scroll', onScroll) }
+  }, [pathname])
   const links = linksByLang[lang]
 
   const isActive = (to: string) => {

@@ -1752,7 +1752,7 @@ html { scrollbar-gutter: stable; }
 .ceb-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; }
 .ceb-cases { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; width: 100%; max-width: 400px; justify-self: end; }
 .ceb-cases li { flex: none; }
-@media (max-width: 860px) { .ceb { grid-template-columns: minmax(0, 1fr); } .ceb-cases { justify-self: start; max-width: 480px; } }
+@media (max-width: 860px) { .ceb { grid-template-columns: minmax(0, 1fr); } .ceb-cases { justify-self: start; max-width: 480px; } .ceb-circle { left: 50%; margin-left: calc(var(--c) / -2); } }
 
 /* Contact: outline cards that carry the real buttons (the buttons are the click targets, the card is not a link) */
 .ci-card { flex: 1; min-width: 280px; display: flex; flex-direction: column; align-items: flex-start; padding: 28px; border-radius: 20px; background: #FFFFFF; border: 1px solid rgba(20, 30, 60, 0.1); }
@@ -1834,10 +1834,10 @@ html { scrollbar-gutter: stable; }
 @media (min-width: 1100px) {
   :root { --jw-r: clamp(300px, 36vw, 500px); }
   .jw { --jw-step: 30deg; display: block; position: fixed; left: 0; top: 50%; width: var(--jw-r); height: calc(var(--jw-r) * 2); margin-top: calc(var(--jw-r) * -1); z-index: 0; overflow: hidden; pointer-events: none; opacity: var(--jw-e, 1); clip-path: inset(var(--jw-ct, 0px) 0 var(--jw-cb, 0px) 0); }
-  .jw-disc { position: absolute; left: calc(var(--jw-r) * -1); top: 0; width: calc(var(--jw-r) * 2); height: 100%; border-radius: 50%; }
-  /* a thick, soft-blue line in the weight of the logo strokes; the role dots sit on it */
-  /* same blue as the selected menu pill; the line is about twice the active dot, as the logo's bar is to its orange dot */
-  .jw-ticks { position: absolute; inset: 8px; border-radius: 50%; border: 22px solid var(--color-thread); opacity: var(--jw-v, 0); transform: translateX(calc((1 - var(--jw-v, 0)) * -48px)); }
+  /* a thick line in the blue of the selected menu pill; the role dots sit on it. It is drawn as an SVG arc
+     (path set in JourneyWheel.tsx) so both ends are round where the heading and the footer cut it. */
+  .jw-arc { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; opacity: var(--jw-v, 0); transform: translateX(calc((1 - var(--jw-v, 0)) * -48px)); }
+  .jw-arc path { fill: none; stroke: #F2F6FF; stroke-width: 22px; stroke-linecap: round; }
   .jw-item { position: absolute; left: 0; top: 50%; width: 0; height: 0; transform: rotate(calc((var(--i) - var(--f, 0)) * var(--jw-step))); will-change: transform, opacity; }
   .jw-dot { position: absolute; left: calc(var(--jw-r) - 19px); top: 0; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: #FFFFFF; border: 2px solid #9DB3F2; box-sizing: border-box; opacity: var(--jw-v, 0); transition: transform 240ms var(--ease-out), background-color 240ms var(--ease-out), border-color 240ms var(--ease-out); }
   .jw-item.active .jw-dot { transform: scale(1.5); background: var(--color-accent); border-color: var(--color-accent); }
@@ -1851,7 +1851,7 @@ html { scrollbar-gutter: stable; }
   /* make room: the timeline column steps right of the wheel */
   .journey-timeline { margin-left: calc(var(--jw-r) + 40px) !important; margin-right: 24px !important; max-width: 760px !important; }
 }
-@media (prefers-reduced-motion: reduce) { .jw-ticks { transform: none; } .jw-dot, .jw-company { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .jw-arc { transform: none; } .jw-dot, .jw-company { transition: none; } }
 
 /* Journey rows: date sits above the title in the same column (no separate date column), text capped for reading */
 .timeline-row { grid-template-columns: minmax(0, 1fr) !important; gap: 8px !important; max-width: 680px; }
@@ -1859,11 +1859,6 @@ html { scrollbar-gutter: stable; }
 
 /* everything on the Journey page paints above the time wheel (heading, timeline, footer) */
 .journey-page > *:not(.jw):not(.site-nav) { position: relative; z-index: 1; }
-
-/* wide screens: the page heading starts on the same line as the active date on the wheel (label sits at 0.32 of the radius) */
-@media (min-width: 1100px) {
-  .journey-head { margin-left: calc(var(--jw-r) * 0.32 - 20px) !important; max-width: 900px !important; }
-}
 
 /* wide screens: the wheel already states date and company, so the rows keep them for assistive tech only */
 @media (min-width: 1100px) {

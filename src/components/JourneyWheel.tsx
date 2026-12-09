@@ -63,6 +63,19 @@ export default function JourneyWheel({ items, label }: { items: WheelItem[]; lab
       const cb = foot ? Math.min(wr.height, Math.max(0, wr.bottom - foot.getBoundingClientRect().top)) : 0
       el.style.setProperty('--jw-ct', ct.toFixed(1) + 'px')
       el.style.setProperty('--jw-cb', cb.toFixed(1) + 'px')
+      // the line: an arc around the circle's centre (left edge, middle), cut 1px inside the clip so its round caps show
+      const arc = el.querySelector<SVGPathElement>('.jw-arc path')
+      if (arc) {
+        const R = wr.width, rc = R - 19, half = 11
+        const y1 = ct + half + 1, y2 = wr.height - cb - half - 1
+        const x = (y: number) => Math.sqrt(Math.max(0, rc * rc - (y - R) * (y - R)))
+        const clampY = (y: number) => Math.min(R + rc, Math.max(R - rc, y))
+        if (y2 - y1 < 1) arc.setAttribute('d', '')
+        else {
+          const a = clampY(y1), b = clampY(y2)
+          arc.setAttribute('d', `M ${x(a).toFixed(1)} ${a.toFixed(1)} A ${rc} ${rc} 0 0 1 ${x(b).toFixed(1)} ${b.toFixed(1)}`)
+        }
+      }
     }
     // give the first and last title room to reach the middle of the screen, so the dot is on line at both ends
     const layout = () => {
@@ -100,9 +113,7 @@ export default function JourneyWheel({ items, label }: { items: WheelItem[]; lab
 
   return (
     <nav ref={root} className="jw" aria-label={label}>
-      <div className="jw-disc">
-        <div className="jw-ticks" />
-      </div>
+      <svg className="jw-arc" aria-hidden="true"><path /></svg>
       {items.map((it, i) => (
         <div key={i} className="jw-item" style={{ ['--i' as string]: i }}>
           <span className="jw-dot" aria-hidden="true" />
